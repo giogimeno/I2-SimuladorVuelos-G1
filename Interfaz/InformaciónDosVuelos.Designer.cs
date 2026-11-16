@@ -36,7 +36,6 @@
             this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label1 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.vuelostabla)).BeginInit();
             this.SuspendLayout();
             // 
@@ -50,15 +49,15 @@
             this.Column4,
             this.Column5,
             this.Column6});
-            this.vuelostabla.Location = new System.Drawing.Point(42, 74);
+            this.vuelostabla.Location = new System.Drawing.Point(42, 58);
             this.vuelostabla.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.vuelostabla.Name = "vuelostabla";
             this.vuelostabla.RowHeadersWidth = 62;
             this.vuelostabla.RowTemplate.Height = 28;
-            this.vuelostabla.Size = new System.Drawing.Size(1276, 263);
+            this.vuelostabla.Size = new System.Drawing.Size(966, 263);
             this.vuelostabla.TabIndex = 0;
             this.vuelostabla.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.vuelostabla_CellClick);
-            this.vuelostabla.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.vuelostabla_CellContentClick);
+            this.vuelostabla.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.vuelostabla_CellClick);
             // 
             // Column1
             // 
@@ -106,36 +105,22 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(548, 27);
+            this.label1.Location = new System.Drawing.Point(39, 22);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(235, 18);
             this.label1.TabIndex = 1;
             this.label1.Text = "Información de los dos vuelos";
             // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.SystemColors.Control;
-            this.button1.Location = new System.Drawing.Point(577, 387);
-            this.button1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(183, 42);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Cerrar";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
             // InformaciónDosVuelos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1376, 477);
-            this.Controls.Add(this.button1);
+            this.ClientSize = new System.Drawing.Size(1033, 477);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.vuelostabla);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "InformaciónDosVuelos";
             this.Text = "InformaciónDosVuelos";
-            this.Load += new System.EventHandler(this.InformaciónDosVuelos_Load);
             ((System.ComponentModel.ISupportInitialize)(this.vuelostabla)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -152,6 +137,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button1;
     }
 }

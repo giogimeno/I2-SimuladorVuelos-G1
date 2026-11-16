@@ -113,12 +113,21 @@ namespace FlightLib
                     return -1;
                 }
 
-                this.tiempo = Convert.ToDouble(trozos[0]);
-                this.distanciaSeguridad = Convert.ToDouble(trozos[1]);
-
-
+                else
+                {
+                    try
+                    {
+                        this.tiempo = Convert.ToDouble(trozos[0]);
+                        this.distanciaSeguridad = Convert.ToDouble(trozos[1]);
+                    }
+                    catch (FormatException)
+                    {
+                        return -1;
+                    }
+                }
 
                 line = file.ReadLine();
+                FlightPlanList nuevaLista = new FlightPlanList();
 
                 while (line != null)
                 {
@@ -140,7 +149,8 @@ namespace FlightLib
 
                             FlightPlan plan = new FlightPlan(identificador, pos0X, pos0Y, posFX, posFY, velocidad);
 
-                            AddFlightPlan(plan);
+                            
+                            nuevaLista.AddFlightPlan(plan);
                         }
 
                         catch (FormatException)
@@ -153,6 +163,8 @@ namespace FlightLib
                 }
 
                 file.Close();
+                lista = nuevaLista.lista;
+                
                 return 0;
             }
 
@@ -163,7 +175,7 @@ namespace FlightLib
 
         }
 
-        public int GuardarPlanes(string filename)
+        public int GuardarArchivo(string filename)
         {
             try
             {

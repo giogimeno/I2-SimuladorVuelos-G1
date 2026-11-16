@@ -10,6 +10,7 @@ using System.Security.AccessControl;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace Interfaz
@@ -48,6 +49,8 @@ namespace Interfaz
         public Simulador()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
             panelSimulador.MouseClick += new MouseEventHandler(panelSimulador_MouseClick);
 
             TemaOscuro oscuro = new TemaOscuro();
@@ -83,6 +86,20 @@ namespace Interfaz
                 Dot dot = new Dot(pos, 10, plan);
 
                 listaPuntos.AddDot(dot);
+                i++;
+            }
+
+            i = 0;
+
+            cambiarVelocidadToolStripMenuItem.DropDownItems.Clear();
+            while (i < listaPlanes.GetNum())
+            {
+                ToolStripMenuItem opcion = new ToolStripMenuItem(listaPlanes.GetFlightPlan(i).GetId());
+
+                cambiarVelocidadToolStripMenuItem.DropDownItems.Add(opcion);
+
+                opcion.Click += menuOpcionVelocidad_Click;
+
                 i++;
             }
         }
@@ -233,18 +250,17 @@ namespace Interfaz
                 listaPuntos.GetDot(i).SetPosition(pos);
             }
             panelSimulador.Invalidate();
-            panelSimulador.Invalidate();
             ComprobarAlarma();
         }
         private void timer1_Tick(object sender, EventArgs e)
         {
+            pasos++;
             for (int i = 0; i < listaPlanes.GetNum(); i++)
             {
                 listaPlanes.GetFlightPlan(i).Mover(tiempo);
                 Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
                 listaPuntos.GetDot(i).SetPosition(pos);
             }
-            panelSimulador.Invalidate();
             panelSimulador.Invalidate();
             ComprobarAlarma();
         }
@@ -271,20 +287,105 @@ namespace Interfaz
 
         }
 
-        private void MostrarInfoVuelos_Click(object sender, EventArgs e)
+        private void boton_reset_Click(object sender, EventArgs e)
         {
-            InformaciónDosVuelos form = new InformaciónDosVuelos(listaPlanes);
-            form.ShowDialog();
-            form.RecibirPlanes();
-            if (form.RecibirReset() == 0)
+            pasos = 0;
+            listaPlanes.Reset();
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
+        }
+
+        private void panelSimulador_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        { }
+        private void ComprobarAlarma()
+        {
+            string parejas = "";
+            int i = 0;
+            while (i < listaPlanes.GetNum())
             {
-                listaPlanes.Reset();
-                listaPuntos.ActualizarPosiciones(listaPlanes);
-                panelSimulador.Refresh();
+                int j = i + 1;
+                while (j < listaPlanes.GetNum())
+                {
+                    if (listaPlanes.GetFlightPlan(i).HayColisionConElVuelo(listaPlanes.GetFlightPlan(j), Convert.ToInt32(distancia / 2)))
+                    {
+                        parejas = parejas + "   " + listaPlanes.GetFlightPlan(i).GetId() + " - " + listaPlanes.GetFlightPlan(j).GetId();
+                    }
+                    j++;
+                }
+                i++;
+            }
+
+            if (parejas != "")
+            {
+                labelAlarma.Text = "¡¡ ALERTA !! COLISIÓN:" + parejas;
+                labelAlarma.Visible = true;
+            }
+            else
+            {
+                // si ya no hay ninguna pareja en colisón, oculatamos la alerta
+                labelAlarma.Visible = false;
+
             }
         }
 
-        private void boton_prediccion_colisiones_Click(object sender, EventArgs e)
+        private void guardarPlanesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
+            saveFileDialog.Title = "Guardar planes de vuelo";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string rutaArchivo = saveFileDialog.FileName;
+                int i = listaPlanes.GuardarArchivo(rutaArchivo);
+                if (i == 0)
+                {
+                    MessageBox.Show("Planes de vuelo guardados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                else if (i == -1)
+                {
+                    MessageBox.Show("Error al guardar el archivo. No se pudo crear el archivo.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void cargarPlanesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
+            openFileDialog.Title = "Cargar planes de vuelo";
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string rutaArchivo = openFileDialog.FileName;
+                int i = listaPlanes.CargarArchivo(rutaArchivo);
+                if (i == 0)
+                {
+                    this.tiempo = listaPlanes.GetTiempo();
+                    this.distancia = listaPlanes.GetDistanciaSeguridad();
+                    Simulador_Load(null, null);
+                    boton_reset_Click(null, null);
+
+
+                    MessageBox.Show("Planes de vuelo cargados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                if (i == -1)
+                {
+                    MessageBox.Show("Error al cargar el archivo. Formato de archivo incorrecto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                else if (i == -2)
+                {
+                    MessageBox.Show("Error al cargar el archivo. El archivo no existe.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void mostrarInformacionVuelosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            InformaciónDosVuelos form = new InformaciónDosVuelos(listaPlanes);
+            form.ShowDialog();
+        }
+
+        private void prediccionColisionesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             double margenSeguridad = distancia / 2.0;
             bool hayConflicto = false;
@@ -321,43 +422,19 @@ namespace Interfaz
             }
         }
 
-        private void boton_reset_Click(object sender, EventArgs e)
+        public void menuOpcionVelocidad_Click(object sender, EventArgs e)
         {
-            listaPlanes.Reset();
-            listaPuntos.ActualizarPosiciones(listaPlanes);
-            panelSimulador.Refresh();
-        }
+            ToolStripMenuItem opcion = (ToolStripMenuItem)sender;
 
-        private void panelSimulador_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        { }
-        private void ComprobarAlarma()
-        {
-            string parejas = "";
-            int i = 0;
-            while (i < listaPlanes.GetNum())
-            {
-                int j = i + 1;
-                while (j < listaPlanes.GetNum())
-                {
-                    if (listaPlanes.GetFlightPlan(i).HayColisionConElVuelo(listaPlanes.GetFlightPlan(j), Convert.ToInt32(distancia / 2)))
-                    {
-                        parejas = parejas + "   " + listaPlanes.GetFlightPlan(i).GetId() + " - " + listaPlanes.GetFlightPlan(j).GetId();
-                    }
-                    j++;
-                }
-                i++;
-            }
+            int numero = cambiarVelocidadToolStripMenuItem.DropDownItems.IndexOf(opcion);
 
-            if (parejas != "")
-            {
-                labelAlarma.Text = "¡¡ ALERTA !! COLISIÓN:" + parejas;
-                labelAlarma.Visible = true;
-            }
-            else
-            {
-                // si ya no hay ninguna pareja en colisón, oculatamos la alerta
-                labelAlarma.Visible = false;
+            CambiarVel form = new CambiarVel();
+            form.ShowDialog();
 
+            if (form.RecibirReset() == 0)
+            {
+                listaPlanes.GetFlightPlan(numero).SetVelocidad(form.RecibirVelocidad());
+                boton_reset_Click(null, null);
             }
         }
     }

@@ -41,7 +41,7 @@
             this.tablainfo.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
             this.Column2});
-            this.tablainfo.Location = new System.Drawing.Point(37, 111);
+            this.tablainfo.Location = new System.Drawing.Point(16, 58);
             this.tablainfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tablainfo.Name = "tablainfo";
             this.tablainfo.RowHeadersWidth = 62;
@@ -67,7 +67,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(141, 73);
+            this.label1.Location = new System.Drawing.Point(12, 21);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(207, 20);
             this.label1.TabIndex = 1;

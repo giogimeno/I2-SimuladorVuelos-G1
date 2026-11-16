@@ -21,25 +21,6 @@ namespace Interfaz
             oscuro.AplicarTemaOscuro(this);
         }
 
-
-        public double RecibirVelocidad()
-        {
-            try
-            {
-                newVelocidad = Convert.ToDouble(velocidadTextBox.Text);
-                Close();
-            }
-
-            catch (FormatException)
-            {
-                MessageBox.Show("Error al introducir los datos.");
-            }
-
-            reset = 0;
-            return newVelocidad;
-
-        }
-
         private void button1_Click_1(object sender, EventArgs e)
         {
             try
@@ -61,5 +42,8 @@ namespace Interfaz
         }
         public int RecibirReset()
         { return reset; }
+
+        public double RecibirVelocidad()
+        { return newVelocidad; }
     }
 }
