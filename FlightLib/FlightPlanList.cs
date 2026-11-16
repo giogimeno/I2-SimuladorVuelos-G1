@@ -35,7 +35,7 @@ namespace FlightLib
         public int GetNum()
         { return this.lista.Count; }
 
-        public int Retroceder(double tiempo)
+        public int Retroceder()
         {
             Queue<Position> posicionesRetrocedidas = StackPosiciones.RecuperarPosicionesAnteriores();
             if (posicionesRetrocedidas != null)

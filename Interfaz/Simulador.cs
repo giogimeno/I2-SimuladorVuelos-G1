@@ -19,6 +19,8 @@ namespace Interfaz
         FlightPlanList listaPlanes = new FlightPlanList();
         DotList listaPuntos = new DotList();
 
+        
+
         Label labelAlarma = new Label();
         double tiempo;
         double distancia;
@@ -224,28 +226,17 @@ namespace Interfaz
             }
         }
         private void mover_Click(object sender, EventArgs e)
-        {
-            pasos++;
-            for (int i = 0; i < listaPlanes.GetNum(); i++)
-            {
-                listaPlanes.GetFlightPlan(i).Mover(tiempo);
-                Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
-                listaPuntos.GetDot(i).SetPosition(pos);
-            }
-            panelSimulador.Invalidate();
-            panelSimulador.Invalidate();
+        { 
+            listaPlanes.Mover(tiempo);
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
             ComprobarAlarma();
         }
         private void timer1_Tick(object sender, EventArgs e)
         {
-            for (int i = 0; i < listaPlanes.GetNum(); i++)
-            {
-                listaPlanes.GetFlightPlan(i).Mover(tiempo);
-                Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
-                listaPuntos.GetDot(i).SetPosition(pos);
-            }
-            panelSimulador.Invalidate();
-            panelSimulador.Invalidate();
+            listaPlanes.Mover(tiempo);
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
             ComprobarAlarma();
         }
 
@@ -359,6 +350,18 @@ namespace Interfaz
                 labelAlarma.Visible = false;
 
             }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            int res = listaPlanes.Retroceder();
+            Console.WriteLine(res);
+            if (res != 0)
+            {
+                MessageBox.Show("No se puede retroceder más en el tiempo.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
         }
     }
 }
