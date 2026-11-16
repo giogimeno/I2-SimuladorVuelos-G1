@@ -243,7 +243,8 @@ namespace Interfaz
             }
         }
         private void mover_Click(object sender, EventArgs e)
-        { 
+        {
+            pasos++;
             listaPlanes.Mover(tiempo);
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();
@@ -251,6 +252,8 @@ namespace Interfaz
             ComprobarAlarma();
         }
         private void timer1_Tick(object sender, EventArgs e)
+        {
+            pasos++;
             listaPlanes.Mover(tiempo);
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();
@@ -428,11 +431,12 @@ namespace Interfaz
                 // si ya no hay ninguna pareja en colisón, oculatamos la alerta
                 labelAlarma.Visible = false;
 
-            }
+            
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void retrocederButton_Click(object sender, EventArgs e)
         {
+            pasos--;
             int res = listaPlanes.Retroceder();
             Console.WriteLine(res);
             if (res != 0)
@@ -442,6 +446,7 @@ namespace Interfaz
             }
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();
+
         }
     }
 }
