@@ -106,6 +106,11 @@ namespace Interfaz
 
         private void iniciarSimulaciónToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (listaPlanes.GetNum() == 0)
+            {
+                MessageBox.Show("No hay planes de vuelo cargados. Por favor, añada datos antes de iniciar la simulación.");
+                return;
+            }
 
             GestorDeConflictos gestor = new GestorDeConflictos(listaPlanes);
             gestor.GestionarConflictos();

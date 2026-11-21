@@ -18,6 +18,8 @@ namespace Interfaz
         {
             InitializeComponent();
             mi_base.Iniciar();
+            TemaOscuro oscuro = new TemaOscuro();
+            oscuro.AplicarTemaOscuro(this);
         }
 
         private void registrarseBtn_Click(object sender, EventArgs e)

@@ -33,14 +33,15 @@
             this.panelSimulador = new System.Windows.Forms.DataGridView();
             this.auto = new System.Windows.Forms.Button();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.MostrarInfoVuelos = new System.Windows.Forms.Button();
-            this.boton_prediccion_colisiones = new System.Windows.Forms.Button();
             this.boton_reset = new System.Windows.Forms.Button();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.archivoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.guardarPlanesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cargarPlanesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.button2 = new System.Windows.Forms.Button();
+            this.mostrarInformacionVuelosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.prediccionColisionesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cambiarVelocidadToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.retrocederButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.panelSimulador)).BeginInit();
             this.menuStrip2.SuspendLayout();
             this.SuspendLayout();
@@ -87,28 +88,6 @@
             // 
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
-            // MostrarInfoVuelos
-            // 
-            this.MostrarInfoVuelos.Location = new System.Drawing.Point(17, 30);
-            this.MostrarInfoVuelos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.MostrarInfoVuelos.Name = "MostrarInfoVuelos";
-            this.MostrarInfoVuelos.Size = new System.Drawing.Size(237, 33);
-            this.MostrarInfoVuelos.TabIndex = 7;
-            this.MostrarInfoVuelos.Text = "Mostrar información de los vuelos";
-            this.MostrarInfoVuelos.UseVisualStyleBackColor = false;
-            this.MostrarInfoVuelos.Click += new System.EventHandler(this.MostrarInfoVuelos_Click);
-            // 
-            // boton_prediccion_colisiones
-            // 
-            this.boton_prediccion_colisiones.Location = new System.Drawing.Point(260, 30);
-            this.boton_prediccion_colisiones.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.boton_prediccion_colisiones.Name = "boton_prediccion_colisiones";
-            this.boton_prediccion_colisiones.Size = new System.Drawing.Size(185, 33);
-            this.boton_prediccion_colisiones.TabIndex = 8;
-            this.boton_prediccion_colisiones.Text = "Predicción de Colisiones";
-            this.boton_prediccion_colisiones.UseVisualStyleBackColor = true;
-            this.boton_prediccion_colisiones.Click += new System.EventHandler(this.boton_prediccion_colisiones_Click);
-            // 
             // boton_reset
             // 
             this.boton_reset.BackColor = System.Drawing.Color.DarkOrange;
@@ -138,43 +117,67 @@
             // 
             this.archivoToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.guardarPlanesToolStripMenuItem,
-            this.cargarPlanesToolStripMenuItem});
+            this.cargarPlanesToolStripMenuItem,
+            this.mostrarInformacionVuelosToolStripMenuItem,
+            this.prediccionColisionesToolStripMenuItem,
+            this.cambiarVelocidadToolStripMenuItem});
             this.archivoToolStripMenuItem.Name = "archivoToolStripMenuItem";
-            this.archivoToolStripMenuItem.Size = new System.Drawing.Size(73, 24);
-            this.archivoToolStripMenuItem.Text = "Archivo";
+            this.archivoToolStripMenuItem.Size = new System.Drawing.Size(60, 24);
+            this.archivoToolStripMenuItem.Text = "Menu";
             // 
             // guardarPlanesToolStripMenuItem
             // 
             this.guardarPlanesToolStripMenuItem.Name = "guardarPlanesToolStripMenuItem";
-            this.guardarPlanesToolStripMenuItem.Size = new System.Drawing.Size(192, 26);
+            this.guardarPlanesToolStripMenuItem.Size = new System.Drawing.Size(273, 26);
             this.guardarPlanesToolStripMenuItem.Text = "Guardar planes";
+            this.guardarPlanesToolStripMenuItem.Click += new System.EventHandler(this.guardarPlanesToolStripMenuItem_Click);
             // 
             // cargarPlanesToolStripMenuItem
             // 
             this.cargarPlanesToolStripMenuItem.Name = "cargarPlanesToolStripMenuItem";
-            this.cargarPlanesToolStripMenuItem.Size = new System.Drawing.Size(192, 26);
+            this.cargarPlanesToolStripMenuItem.Size = new System.Drawing.Size(273, 26);
             this.cargarPlanesToolStripMenuItem.Text = "Cargar Planes";
+            this.cargarPlanesToolStripMenuItem.Click += new System.EventHandler(this.cargarPlanesToolStripMenuItem_Click);
             // 
-            // button2
+            // mostrarInformacionVuelosToolStripMenuItem
             // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(576, 29);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(170, 32);
-            this.button2.TabIndex = 12;
-            this.button2.Text = "RETROCEDER";
-            this.button2.UseVisualStyleBackColor = false;
+            this.mostrarInformacionVuelosToolStripMenuItem.Name = "mostrarInformacionVuelosToolStripMenuItem";
+            this.mostrarInformacionVuelosToolStripMenuItem.Size = new System.Drawing.Size(273, 26);
+            this.mostrarInformacionVuelosToolStripMenuItem.Text = "Mostrar informacion vuelos";
+            this.mostrarInformacionVuelosToolStripMenuItem.Click += new System.EventHandler(this.mostrarInformacionVuelosToolStripMenuItem_Click);
+            // 
+            // prediccionColisionesToolStripMenuItem
+            // 
+            this.prediccionColisionesToolStripMenuItem.Name = "prediccionColisionesToolStripMenuItem";
+            this.prediccionColisionesToolStripMenuItem.Size = new System.Drawing.Size(273, 26);
+            this.prediccionColisionesToolStripMenuItem.Text = "Prediccion Colisiones";
+            this.prediccionColisionesToolStripMenuItem.Click += new System.EventHandler(this.prediccionColisionesToolStripMenuItem_Click);
+            // 
+            // cambiarVelocidadToolStripMenuItem
+            // 
+            this.cambiarVelocidadToolStripMenuItem.Name = "cambiarVelocidadToolStripMenuItem";
+            this.cambiarVelocidadToolStripMenuItem.Size = new System.Drawing.Size(273, 26);
+            this.cambiarVelocidadToolStripMenuItem.Text = "Cambiar Velocidad";
+            // 
+            // retrocederButton
+            // 
+            this.retrocederButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.retrocederButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.retrocederButton.Location = new System.Drawing.Point(576, 29);
+            this.retrocederButton.Name = "retrocederButton";
+            this.retrocederButton.Size = new System.Drawing.Size(170, 32);
+            this.retrocederButton.TabIndex = 12;
+            this.retrocederButton.Text = "RETROCEDER";
+            this.retrocederButton.UseVisualStyleBackColor = false;
+            this.retrocederButton.Click += new System.EventHandler(this.retrocederButton_Click);
             // 
             // Simulador
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1192, 789);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.retrocederButton);
             this.Controls.Add(this.boton_reset);
-            this.Controls.Add(this.boton_prediccion_colisiones);
-            this.Controls.Add(this.MostrarInfoVuelos);
             this.Controls.Add(this.auto);
             this.Controls.Add(this.mover);
             this.Controls.Add(this.panelSimulador);
@@ -196,13 +199,14 @@
         private System.Windows.Forms.DataGridView panelSimulador;
         private System.Windows.Forms.Button auto;
         private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.Button MostrarInfoVuelos;
-        private System.Windows.Forms.Button boton_prediccion_colisiones;
         private System.Windows.Forms.Button boton_reset;
         private System.Windows.Forms.MenuStrip menuStrip2;
         private System.Windows.Forms.ToolStripMenuItem archivoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem guardarPlanesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cargarPlanesToolStripMenuItem;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button retrocederButton;
+        private System.Windows.Forms.ToolStripMenuItem mostrarInformacionVuelosToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem prediccionColisionesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cambiarVelocidadToolStripMenuItem;
     }
 }

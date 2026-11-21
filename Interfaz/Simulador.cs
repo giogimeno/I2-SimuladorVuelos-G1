@@ -10,6 +10,7 @@ using System.Security.AccessControl;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace Interfaz
@@ -18,6 +19,8 @@ namespace Interfaz
     {
         FlightPlanList listaPlanes = new FlightPlanList();
         DotList listaPuntos = new DotList();
+
+        
 
         Label labelAlarma = new Label();
         double tiempo;
@@ -48,6 +51,8 @@ namespace Interfaz
         public Simulador()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
             panelSimulador.MouseClick += new MouseEventHandler(panelSimulador_MouseClick);
 
             TemaOscuro oscuro = new TemaOscuro();
@@ -83,6 +88,20 @@ namespace Interfaz
                 Dot dot = new Dot(pos, 10, plan);
 
                 listaPuntos.AddDot(dot);
+                i++;
+            }
+
+            i = 0;
+
+            cambiarVelocidadToolStripMenuItem.DropDownItems.Clear();
+            while (i < listaPlanes.GetNum())
+            {
+                ToolStripMenuItem opcion = new ToolStripMenuItem(listaPlanes.GetFlightPlan(i).GetId());
+
+                cambiarVelocidadToolStripMenuItem.DropDownItems.Add(opcion);
+
+                opcion.Click += menuOpcionVelocidad_Click;
+
                 i++;
             }
         }
@@ -226,25 +245,18 @@ namespace Interfaz
         private void mover_Click(object sender, EventArgs e)
         {
             pasos++;
-            for (int i = 0; i < listaPlanes.GetNum(); i++)
-            {
-                listaPlanes.GetFlightPlan(i).Mover(tiempo);
-                Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
-                listaPuntos.GetDot(i).SetPosition(pos);
-            }
-            panelSimulador.Invalidate();
+            listaPlanes.Mover(tiempo);
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
             panelSimulador.Invalidate();
             ComprobarAlarma();
         }
         private void timer1_Tick(object sender, EventArgs e)
         {
-            for (int i = 0; i < listaPlanes.GetNum(); i++)
-            {
-                listaPlanes.GetFlightPlan(i).Mover(tiempo);
-                Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
-                listaPuntos.GetDot(i).SetPosition(pos);
-            }
-            panelSimulador.Invalidate();
+            pasos++;
+            listaPlanes.Mover(tiempo);
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
             panelSimulador.Invalidate();
             ComprobarAlarma();
         }
@@ -271,58 +283,9 @@ namespace Interfaz
 
         }
 
-        private void MostrarInfoVuelos_Click(object sender, EventArgs e)
-        {
-            InformaciónDosVuelos form = new InformaciónDosVuelos(listaPlanes);
-            form.ShowDialog();
-            form.RecibirPlanes();
-            if (form.RecibirReset() == 0)
-            {
-                listaPlanes.Reset();
-                listaPuntos.ActualizarPosiciones(listaPlanes);
-                panelSimulador.Refresh();
-            }
-        }
-
-        private void boton_prediccion_colisiones_Click(object sender, EventArgs e)
-        {
-            double margenSeguridad = distancia / 2.0;
-            bool hayConflicto = false;
-            int numVuelos = listaPlanes.GetNum();
-
-            for (int i = 0; i < listaPlanes.GetNum(); i++)
-            {
-                for (int j = i + 1; j < numVuelos; j++)
-                {
-                    FlightPlan planA = listaPlanes.GetFlightPlan(i);
-                    FlightPlan planB = listaPlanes.GetFlightPlan(j);
-
-                    ResultadoPrediccionColisiones res = planA.PredecirConflicto(planB, margenSeguridad);
-
-                    if (res.HayColision)
-                    { hayConflicto = true; break; }
-                }
-                if (hayConflicto) break; // Detiene la búsqueda al encontrar la primera colisión
-            }
-
-            if (!hayConflicto)
-            {
-                MessageBox.Show(
-                    "No se han detectado conflictos de trayectorias entre ningún vuelo.",
-                    "Sin Conflictos",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-            }
-            else
-            {
-                GestorDeConflictos gestor = new GestorDeConflictos(listaPlanes);
-                gestor.GestionarConflictos();
-            }
-        }
-
         private void boton_reset_Click(object sender, EventArgs e)
         {
+            pasos = 0;
             listaPlanes.Reset();
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();
@@ -359,6 +322,135 @@ namespace Interfaz
                 labelAlarma.Visible = false;
 
             }
+        }
+
+        private void guardarPlanesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
+            saveFileDialog.Title = "Guardar planes de vuelo";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string rutaArchivo = saveFileDialog.FileName;
+                int i = listaPlanes.GuardarArchivo(rutaArchivo);
+                if (i == 0)
+                {
+                    MessageBox.Show("Planes de vuelo guardados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                else if (i == -1)
+                {
+                    MessageBox.Show("Error al guardar el archivo. No se pudo crear el archivo.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void cargarPlanesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
+            openFileDialog.Title = "Cargar planes de vuelo";
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string rutaArchivo = openFileDialog.FileName;
+                int i = listaPlanes.CargarArchivo(rutaArchivo);
+                if (i == 0)
+                {
+                    this.tiempo = listaPlanes.GetTiempo();
+                    this.distancia = listaPlanes.GetDistanciaSeguridad();
+                    Simulador_Load(null, null);
+                    boton_reset_Click(null, null);
+
+
+                    MessageBox.Show("Planes de vuelo cargados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                if (i == -1)
+                {
+                    MessageBox.Show("Error al cargar el archivo. Formato de archivo incorrecto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                else if (i == -2)
+                {
+                    MessageBox.Show("Error al cargar el archivo. El archivo no existe.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void mostrarInformacionVuelosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            InformaciónDosVuelos form = new InformaciónDosVuelos(listaPlanes);
+            form.ShowDialog();
+        }
+
+        private void prediccionColisionesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            double margenSeguridad = distancia / 2.0;
+            bool hayConflicto = false;
+            int numVuelos = listaPlanes.GetNum();
+
+            for (int i = 0; i < listaPlanes.GetNum(); i++)
+            {
+                for (int j = i + 1; j < numVuelos; j++)
+                {
+                    FlightPlan planA = listaPlanes.GetFlightPlan(i);
+                    FlightPlan planB = listaPlanes.GetFlightPlan(j);
+
+                    ResultadoPrediccionColisiones res = planA.PredecirConflicto(planB, margenSeguridad);
+
+                    if (res.HayColision)
+                    { hayConflicto = true; break; }
+                }
+                if (hayConflicto) break; // Detiene la búsqueda al encontrar la primera colisión
+            }
+
+            if (!hayConflicto)
+            {
+                MessageBox.Show(
+                    "No se han detectado conflictos de trayectorias entre ningún vuelo.",
+                    "Sin Conflictos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            else
+            {
+                GestorDeConflictos gestor = new GestorDeConflictos(listaPlanes);
+                gestor.GestionarConflictos();
+            }
+        }
+
+        public void menuOpcionVelocidad_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem opcion = (ToolStripMenuItem)sender;
+
+            int numero = cambiarVelocidadToolStripMenuItem.DropDownItems.IndexOf(opcion);
+
+            CambiarVel form = new CambiarVel(listaPlanes.GetFlightPlan(numero).GetVelocidad());
+            form.ShowDialog();
+
+            if (form.RecibirReset() == 0)
+                // si ya no hay ninguna pareja en colisón, oculatamos la alerta
+                labelAlarma.Visible = false;
+                double novaVelocitat = form.RecibirVelocidad();
+
+                listaPlanes.GetFlightPlan(numero).SetVelocidad(novaVelocitat);
+
+                panelSimulador.Refresh();
+
+        }
+
+        private void retrocederButton_Click(object sender, EventArgs e)
+        {
+            pasos--;
+            int res = listaPlanes.Retroceder();
+            Console.WriteLine(res);
+            if (res != 0)
+            {
+                MessageBox.Show("No se puede retroceder más en el tiempo.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
+            listaPuntos.ActualizarPosiciones(listaPlanes);
+            panelSimulador.Refresh();
+
         }
     }
 }

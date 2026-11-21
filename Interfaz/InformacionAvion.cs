@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FlightLib;
@@ -23,15 +24,44 @@ namespace Interfaz
             //Ahora rellenamos la tabla con la info del flightplan que ha recibido nuestra función
 
             tablainfo.Rows.Add("Identificador", planvuelo.GetId());
-            tablainfo.Rows.Add("Velocidad", planvuelo.GetVelocidad());
-            tablainfo.Rows.Add("Posición actual X", planvuelo.GetActualPosition().GetX());
-            tablainfo.Rows.Add("Posición actual Y", planvuelo.GetActualPosition().GetY());
-            tablainfo.Rows.Add("Posición final X", planvuelo.GetFinalPosition().GetX());
-            tablainfo.Rows.Add("Posición final Y", planvuelo.GetFinalPosition().GetY());
-            tablainfo.ReadOnly = true;                 // no se puede escribir en las celdas
-            tablainfo.AllowUserToAddRows = false;      // quita la fila vacía de abajo
-            tablainfo.AllowUserToDeleteRows = false;   // no se pueden borrar filas
-            
+            tablainfo.Rows.Add("Velocidad", Convert.ToInt32(planvuelo.GetVelocidad()));
+            tablainfo.Rows.Add("Posición actual X", Convert.ToInt16(planvuelo.GetActualPosition().GetX()));
+            tablainfo.Rows.Add("Posición actual Y", Convert.ToInt16(planvuelo.GetActualPosition().GetY()));
+            tablainfo.Rows.Add("Posición final X", Convert.ToInt16(planvuelo.GetFinalPosition().GetX()));
+            tablainfo.Rows.Add("Posición final Y", Convert.ToInt16(planvuelo.GetFinalPosition().GetY()));
+            tablainfo.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            tablainfo.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            tablainfo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            tablainfo.RowHeadersVisible = false;
+            tablainfo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            tablainfo.MultiSelect = false;
+            tablainfo.ReadOnly = true;
+            tablainfo.AllowUserToAddRows = false;
+            tablainfo.AllowUserToDeleteRows = false;
+            tablainfo.AllowUserToResizeColumns = false;
+            tablainfo.AllowUserToResizeRows = false;
+            tablainfo.BorderStyle = BorderStyle.None;
+            tablainfo.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            tablainfo.RowHeadersVisible = false;
+            tablainfo.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            tablainfo.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            tablainfo.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            tablainfo.ScrollBars = ScrollBars.None;
+            tablainfo.AutoSize = true;
+
+            tablainfo.Dock = DockStyle.None;
+            tablainfo.AutoSize = true;
+            tablainfo.AutoResizeColumns();
+            tablainfo.AutoResizeRows();
+
+            this.ClientSize = new Size(
+                tablainfo.Width + 40,
+                tablainfo.Height + 60
+            );
+
+            this.AutoSize = true;
+            this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            this.StartPosition = FormStartPosition.CenterScreen;
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
 

@@ -14,11 +14,44 @@ namespace Interfaz
     public partial class InformaciónDosVuelos : Form
     {
         FlightPlanList listaPlanes;
-        int reset; 
         
         public InformaciónDosVuelos(FlightPlanList planes)
         {
             InitializeComponent();
+
+            vuelostabla.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            vuelostabla.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            vuelostabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            vuelostabla.RowHeadersVisible = false;
+            vuelostabla.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            vuelostabla.MultiSelect = false;
+            vuelostabla.ReadOnly = true;
+            vuelostabla.AllowUserToAddRows = false;
+            vuelostabla.AllowUserToDeleteRows = false;
+            vuelostabla.AllowUserToResizeColumns = false;
+            vuelostabla.AllowUserToResizeRows = false;
+            vuelostabla.BorderStyle = BorderStyle.None;
+            vuelostabla.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            vuelostabla.RowHeadersVisible = false;
+            vuelostabla.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            vuelostabla.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            vuelostabla.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            vuelostabla.ScrollBars = ScrollBars.None;
+            vuelostabla.AutoSize = true;
+
+            vuelostabla.Dock = DockStyle.None;
+            vuelostabla.AutoSize = true;
+            vuelostabla.AutoResizeColumns();
+            vuelostabla.AutoResizeRows();
+
+            this.ClientSize = new Size(
+                vuelostabla.Width + 40,
+                vuelostabla.Height + 60
+            );
+
+            this.AutoSize = true;
+            this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            this.StartPosition = FormStartPosition.CenterScreen;
 
             this.listaPlanes = planes;
 
@@ -49,7 +82,7 @@ namespace Interfaz
 
         private void vuelostabla_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.ColumnIndex != 5)
+            if (e.RowIndex != -1)
             {
                 int i = e.RowIndex;
                 FlightPlan fp1 = listaPlanes.GetFlightPlan(i);
@@ -67,42 +100,6 @@ namespace Interfaz
                     formulario.ShowDialog();
                 }
             }
-
-            else
-            {
-                int i = e.RowIndex;
-                CambiarVel form = new CambiarVel();
-                form.ShowDialog();
-                double NuevaVelocidad = form.RecibirVelocidad();
-
-                if (i != -1)
-                {
-                    FlightPlan fp1 = listaPlanes.GetFlightPlan(i);
-                    if (fp1 != null)
-                    {
-                        listaPlanes.GetFlightPlan(i).SetVelocidad(NuevaVelocidad);
-                        int reset = form.RecibirReset();
-                        if (reset == 0)
-                        { vuelostabla.Rows[i].Cells[5].Value = NuevaVelocidad; }
-                    }
-                }
-            }
-        }
-
-        public FlightPlanList RecibirPlanes()
-        { return listaPlanes; }
-
-        public int RecibirReset()
-        { return reset; }
-
-        private void InformaciónDosVuelos_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void vuelostabla_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
     }
 }
