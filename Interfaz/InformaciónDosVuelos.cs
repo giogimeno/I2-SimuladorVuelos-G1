@@ -85,20 +85,10 @@ namespace Interfaz
             if (e.RowIndex != -1)
             {
                 int i = e.RowIndex;
-                FlightPlan fp1 = listaPlanes.GetFlightPlan(i);
-                FlightPlan fp2;
 
-                if (i == 0)
-                { fp2 = listaPlanes.GetFlightPlan(1); }
-                else
-                { fp2 = listaPlanes.GetFlightPlan(0); }
-
-                if (i != -1 && fp1 != null && fp2 != null)
-                {
-                    double distancia = fp1.Distancia(fp2);
-                    MostrarDistancia formulario = new MostrarDistancia(distancia);
-                    formulario.ShowDialog();
-                }
+                MostrarDistancia formulario = new MostrarDistancia(i, listaPlanes);
+                formulario.ShowDialog();
+                
             }
         }
     }
