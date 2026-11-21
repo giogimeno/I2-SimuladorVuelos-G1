@@ -14,11 +14,13 @@ namespace Interfaz
     {
         double newVelocidad;
         int reset = -1;
-        public CambiarVel()
+        public CambiarVel(double vel)
         {
             InitializeComponent(); 
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
+            velocidadTextBox.Text = vel.ToString();
+            newVelocidad = vel;
         }
 
         private void button1_Click_1(object sender, EventArgs e)

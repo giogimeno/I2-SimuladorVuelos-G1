@@ -424,14 +424,18 @@ namespace Interfaz
 
             int numero = cambiarVelocidadToolStripMenuItem.DropDownItems.IndexOf(opcion);
 
-            CambiarVel form = new CambiarVel();
+            CambiarVel form = new CambiarVel(listaPlanes.GetFlightPlan(numero).GetVelocidad());
             form.ShowDialog();
 
             if (form.RecibirReset() == 0)
                 // si ya no hay ninguna pareja en colisón, oculatamos la alerta
                 labelAlarma.Visible = false;
+                double novaVelocitat = form.RecibirVelocidad();
 
-            
+                listaPlanes.GetFlightPlan(numero).SetVelocidad(novaVelocitat);
+
+                panelSimulador.Refresh();
+
         }
 
         private void retrocederButton_Click(object sender, EventArgs e)

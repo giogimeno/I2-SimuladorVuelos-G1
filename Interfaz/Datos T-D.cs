@@ -39,7 +39,6 @@ namespace Interfaz
                 MessageBoxIcon.Warning
                 );
             }
-            Close();
         }
 
         public double DameDistancia()
