@@ -64,7 +64,13 @@ namespace Interfaz
             this.StartPosition = FormStartPosition.CenterScreen;
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
-           
+
+            tablainfo.BackgroundColor = Color.FromArgb(30, 30, 30);
+            tablainfo.DefaultCellStyle.BackColor = Color.FromArgb(45, 45, 48);
+            tablainfo.DefaultCellStyle.ForeColor = Color.White;
+            tablainfo.EnableHeadersVisualStyles = false;
+            tablainfo.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(28, 28, 28);
+            tablainfo.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
         }
     }
 }
