@@ -28,6 +28,7 @@ namespace Interfaz
             {
                 tiempo = Convert.ToDouble(tiempoCiclo.Text);
                 distancia = Convert.ToDouble(distanciaSeguridad.Text);
+                this.Close();
             }
 
             catch (FormatException)
