@@ -89,7 +89,7 @@ namespace GestiónRegistro
 
                 if (i == 1)
                 {
-                    return 0;  //Añadido correctamente
+                    return 0;  //Añadido correctamente 
                 }
 
                 else

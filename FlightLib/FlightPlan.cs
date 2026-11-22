@@ -11,12 +11,13 @@ namespace FlightLib
         // Atributos
 
         string id; // identificador
+        string aerolinea; // aerolinea
         Position initialPosition; // posicion inicial
         Position currentPosition; // posicion PosActual
         Position finalPosition; // posicion final
         double velocidad;
 
-        // Constructor
+        // ==================================== CONSTRUCTORES ==================================== //
         public FlightPlan(string id, double cpx, double cpy, double fpx, double fpy, double velocidad)
         {
             this.id = id;
@@ -26,7 +27,17 @@ namespace FlightLib
             this.velocidad = velocidad;
         }
 
-        // Sets & Gets
+        public FlightPlan(string id, string aerolinea, double cpx, double cpy, double fpx, double fpy, double velocidad)
+        {
+            this.id = id;
+            this.aerolinea = aerolinea;
+            this.initialPosition = new Position(cpx, cpy);
+            this.currentPosition = new Position(cpx, cpy);
+            this.finalPosition = new Position(fpx, fpy);
+            this.velocidad = velocidad;
+        }
+
+        // ==================================== SETS & GETS ==================================== //
         public Position GetActualPosition()
         { return this.currentPosition; }
 
@@ -74,8 +85,12 @@ namespace FlightLib
         public void SetVelocidad(double velocidad)
         { this.velocidad = velocidad; }
 
+        // ==================================== MOVIMIENTO Y COLISIONES ==================================== //
+        /// <summary>
+        /// Mueve el vuelo a la posición correspondiente a viajar durante el tiempo que se recibe como parámetro
+        /// </summary>
+        /// <param name="tiempo"></param>
         public void Mover(double tiempo)
-        // Mueve el vuelo a la posición correspondiente a viajar durante el tiempo que se recibe como parámetro
         {
             //Calculamos la distancia recorrida en el tiempo dado
             double distancia = tiempo * this.velocidad / 60;
@@ -107,6 +122,12 @@ namespace FlightLib
             }
         }
 
+        /// <summary>
+        /// Indica si hay colisión con un vuelo por el mero hecho de no situarse a más de la distancia minima
+        /// </summary>
+        /// <param name="secundario"> Plan de vuelo al que se compara</param>
+        /// <param name="distancia_minima"> Distancia mínima a partir de la cual se considera colisión</param>
+        /// <returns></returns>
         public bool HayColisionConElVuelo(FlightPlan secundario, double distancia_minima)
         {
             if (this.Distancia(secundario) < distancia_minima)
@@ -114,22 +135,10 @@ namespace FlightLib
             else
             { return false; }
         }
-        public bool HasArrived()
-        {
-            double thereshold = 10;
-            double distancia = this.GetActualPosition().Distancia(this.GetFinalPosition());
-            if (distancia < thereshold)
-            {
-                Console.WriteLine("El vuelo ha llegado a su destino.");
-                return true;
-            }
-            else
-            {
-                Console.WriteLine("El vuelo aún no ha llegado a su destino.");
-                return false;
-            }
-        }
-
+        
+        /// <summary>
+        /// Escribe en consola los datos del plan de vuelo
+        /// </summary>
         public void EscribeConsola()
         // escribe en consola los datos del plan de vuelo
         {
@@ -141,25 +150,28 @@ namespace FlightLib
             Console.WriteLine("******************************");
         }
 
+        /// <summary>
+        /// Devuelve la distancia a un segundo plan de vuelo, calculada a partir de la posición actual de ambos vuelos
+        /// </summary>
+        /// <param name="secundario"> Plan de vuelo al que se compara</param>
+        /// <returns></returns>
         public double Distancia(FlightPlan secundario)
         {
             double distancia = this.GetActualPosition().Distancia(secundario.GetActualPosition());
             return distancia;
         }
         
+        /// <summary>
+        /// Resetea el plan de vuelo a su posicion inicial
+        /// </summary>
         public void Restart()
         { this.currentPosition = this.initialPosition; }
 
-        public double GetTiempoHastaDestino()
-        {
-            double distanciaRestante = this.GetActualPosition().Distancia(this.GetFinalPosition());
-            if (velocidad <= 0)
-            {
-                return 0;
-            }
-            return distanciaRestante / velocidad * 60; // tiempo en minutos
-        }
-
+        /// <summary>
+        /// Devuelve la posición futura de un plan de vuelo después de un tiempo determinado en minutos, calculando la posición a partir de la velocidad y la dirección del vuelo.
+        /// </summary>
+        /// <param name="minutos"> Tiempo en minutos</param>
+        /// <returns></returns>
         public Position GetPosicionFutura(double minutos)
         {
             Position PosActual = this.GetActualPosition();
@@ -186,7 +198,12 @@ namespace FlightLib
             return new Position(x, y);
         }
 
-        // NUEVA FUNCION PARA PREDECIR COLISION ELIPTICA CON DERIVADA
+        /// <summary>
+        /// Resuelve si hay conflicto entre dos vuelos, y en caso de que lo haya devuelve el tiempo hasta el punto de máxima aproximación y la distancia mínima alcanzada
+        /// </summary>
+        /// <param name="planB"> Plan de vuelo al que se compara</param>
+        /// <param name="diametro"> Distancia mínima a partir de la cual se considera colisión</param>
+        /// <returns></returns>
         public ResultadoPrediccionColisiones PredecirConflicto(FlightPlan planB, double diametro)
         {
             Position posA = this.GetActualPosition();
@@ -223,10 +240,5 @@ namespace FlightLib
             return new ResultadoPrediccionColisiones(tMin, distanciaRealMinima, hayColision);
 
         }
-
-
-
-
-
     }
 }

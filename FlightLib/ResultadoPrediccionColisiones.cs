@@ -8,9 +8,9 @@ namespace FlightLib
 {
     public class ResultadoPrediccionColisiones
     {
-        public bool HayColision { get; set; }
-        public double Tiempo { get; set; }          // Instante t de máxima aproximación (segundos)
-        public double DistanciaMinima { get; set; } // Distancia física mínima a la que se cruzan (píxeles)
+        public bool HayColision;
+        public double Tiempo;         // Instante t de máxima aproximación (segundos)
+        public double DistanciaMinima;  // Distancia física mínima a la que se cruzan (píxeles)
 
         public ResultadoPrediccionColisiones(double tiempo, double distanciaMinima, bool hayColision)
         {

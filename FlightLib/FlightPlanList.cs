@@ -10,7 +10,7 @@ namespace FlightLib
 {
     public class FlightPlanList
     {
-        // Lista de Planes de vuelo, Stack de Colas de posiciones, Tiempo y Distancia.
+        
         List<FlightPlan> lista = new List<FlightPlan>();
         
         PositionStack StackPosiciones = new PositionStack();
@@ -18,12 +18,24 @@ namespace FlightLib
         double tiempo = 0;
         double distanciaSeguridad = 0;
 
+        // ==================================== PLANES DE VUELO Y MOVIMIENTO ==================================== //
+
+        /// <summary>
+        /// Añade un plan de vuelo a la lista
+        /// </summary>
+        /// <param name="p">Plan de Vuelo a añadir</param>
+        /// <returns></returns>
         public int AddFlightPlan(FlightPlan p)
         {
             lista.Add(p);
             return 0;
         }
 
+        /// <summary>
+        /// Devuelve un plan de vuelo en la posicion de la lista dada como parametro
+        /// </summary>
+        /// <param name="i">Indice</param>
+        /// <returns></returns>
         public FlightPlan GetFlightPlan(int i)
         {
             if (i < 0 || i >= lista.Count)
@@ -35,6 +47,10 @@ namespace FlightLib
         public int GetNum()
         { return this.lista.Count; }
 
+        /// <summary>
+        /// Retrocede todos los planes de vuelo a su posicion previa
+        /// </summary>
+        /// <returns></returns>
         public int Retroceder()
         {
             Queue<Position> posicionesRetrocedidas = StackPosiciones.RecuperarPosicionesAnteriores();
@@ -46,6 +62,10 @@ namespace FlightLib
             return -1;
         }
 
+        /// <summary>
+        /// Avanza todos los planes de vuelo a su posicion siguiente con el tiempo dado como parametro.
+        /// </summary>
+        /// <param name="tiempo">Tiempo a avanzar</param>
         public void Mover(double tiempo)
         {
             Queue<Position> posicionesActuales = new Queue<Position>();
@@ -59,12 +79,16 @@ namespace FlightLib
             StackPosiciones.AñadirPosicionesNuevas(posicionesActuales);
         }
 
+        /// <summary>
+        /// Resetea todos los planes de vuelo a su posicion inicial
+        /// </summary>
         public void Reset()
         {
             foreach (FlightPlan plan in lista) plan.Restart();
             StackPosiciones.Clear();
         }
 
+        // ==================================== SETS Y GETS ==================================== //
         public void SetDistanciaSeguridad(double distancia)
         {
             this.distanciaSeguridad = distancia;
@@ -94,7 +118,7 @@ namespace FlightLib
         }
 
 
-        // Funciones que forman parte de la Carga de Archivos
+        // ==================================== CARGA DE ARCHIVOS ==================================== //
 
         /// <summary>
         /// Carga los planes de vuelo del archivo de texto en la lista.
@@ -175,6 +199,11 @@ namespace FlightLib
 
         }
 
+        /// <summary>
+        /// Guarda en el archivo especificado los datos de los planes de vuelo en la lista
+        /// </summary>
+        /// <param name="filename">Nombre del archivo a escribir</param>
+        /// <returns></returns>
         public int GuardarArchivo(string filename)
         {
             try
@@ -203,7 +232,7 @@ namespace FlightLib
             }
         }
 
-        // Funciones que forman parte del Gestor de Conflictos
+        // ==================================== GESTOR DE CONFLICTOS ==================================== //
 
         /// <summary>
         /// Cuenta cuántas parejas de vuelos están en conflicto (cada pareja se cuenta una sola vez).
@@ -226,7 +255,6 @@ namespace FlightLib
         /// <summary>
         /// Devuelve una lista con las parejas de vuelos en conflicto, por ejemplo "A1 - A2".
         /// </summary>
-
         public List<string> ObtenerParejasEnConflicto()
         {
             double margenSeguridad = this.distanciaSeguridad / 2.0;
@@ -245,31 +273,20 @@ namespace FlightLib
             return parejas;
         }
 
-        //public bool ExisteConflictoConCualquiera()
-        //{
-        //    double margenSeguridad = this.distanciaSeguridad / 2.0;
-        //    for (int indiceAvion1 = 0; indiceAvion1 < this.lista.Count; indiceAvion1++)
-        //    {
-        //        FlightPlan avion = this.lista[indiceAvion1];
-
-        //        for (int indiceAvion2 = 0; indiceAvion2 < this.lista.Count; indiceAvion2++)
-        //        {
-        //            if (indiceAvion2 != indiceAvion1)
-        //            {
-        //                ResultadoPrediccionColisiones res = avion.PredecirConflicto(this.lista[indiceAvion2], margenSeguridad);
-        //                if (res.HayColision) return true;
-        //            }
-        //        }
-        //    }
-            
-        //    return false;
-        //}
-
+        /// <summary>
+        /// Devuelve si existe algun conflicto en la lista de planes de vuelo
+        /// </summary>
+        /// <returns></returns>
         public bool ExisteConflictoConCualquiera()
         {
             return this.ContarConflictos() > 0;
         }
 
+        /// <summary>
+        /// Devuelve si el plan de vuelo en el indice dado como parametro participa en un conflicto
+        /// </summary>
+        /// <param name="indice"></param>
+        /// <returns></returns>
         private bool ParticipaEnConflicto(int indice)
         {
             double margenSeguridad = this.distanciaSeguridad / 2.0;
@@ -289,7 +306,12 @@ namespace FlightLib
             return false;
         }
 
-
+        /// <summary>
+        /// Devuelve el número de conflictos que habría si se cambiara la velocidad del plan de vuelo en el índice dado como parámetro a la velocidad especificada.
+        /// </summary>
+        /// <param name="indice"></param>
+        /// <param name="velocidad"></param>
+        /// <returns></returns>
         private int ContarConflictosConVelocidad(int indice, double velocidad)
         {
             double velocidadActual = this.lista[indice].GetVelocidad();
@@ -300,6 +322,13 @@ namespace FlightLib
 
             return conflictos;
         }
+
+        /// <summary>
+        /// Aplica el mejor cambio, entrando velocidades originales y los conflictos que hay actualmente.
+        /// </summary>
+        /// <param name="velocidadesOriginales"></param>
+        /// <param name="conflictosActuales"></param>
+        /// <returns></returns>
         private bool AplicarMejorCambio(List<double> velocidadesOriginales, int conflictosActuales)
         {
             int mejorAvion = -1;
@@ -349,79 +378,20 @@ namespace FlightLib
             return true;
         }
 
-        //public FlightPlan IntentarResolverConflictos()
-        //{
-        //    double margenSeguridad = this.GetDistanciaSeguridad() / 2.0;
-        //    FlightPlan avionResuelto = null;
-
-        //    for (int i = 0; i < this.GetNum(); i++)
-        //    {
-        //        for (int j = i + 1; j < this.GetNum(); j++)
-        //        {
-        //            FlightPlan avion1 = this.GetFlightPlan(i);
-        //            FlightPlan avion2 = this.GetFlightPlan(j);
-
-        //            ResultadoPrediccionColisiones res = avion1.PredecirConflicto(avion2, margenSeguridad);
-
-        //            if (res.HayColision)
-        //            {
-        //                double velocidadOriginal = avion1.GetVelocidad();
-        //                bool solucionado = false;
-
-        //                // Intentamos reducir la velocidad...
-        //                for (double factor = 0.995; factor >= 0.50; factor -= 0.005)
-        //                {
-        //                    double pruebaVelocidad = velocidadOriginal * factor;
-        //                    avion1.SetVelocidad(pruebaVelocidad);
-
-        //                    if (!this.ExisteConflictoConCualquiera())
-        //                    {
-        //                        avionResuelto = avion1;
-        //                        solucionado = true;
-        //                        break;
-        //                    }
-        //                }
-
-        //                // Si seguimos sin haberlo solucionado, aumentamos velocidad...
-        //                if (solucionado == false)
-        //                {
-        //                    for (double factor = 1.005; factor <= 1.50; factor += 0.005)
-        //                    {
-        //                        double pruebaVelocidad = velocidadOriginal * factor;
-        //                        avion1.SetVelocidad(pruebaVelocidad);
-
-        //                        if (!this.ExisteConflictoConCualquiera())
-        //                        {
-        //                            avionResuelto = avion1;
-        //                            solucionado = true;
-        //                            break;
-        //                        }
-        //                    }
-        //                }
-
-        //                // Si no hay solución para este avión, restaurar su velocidad inicial
-        //                if (solucionado == false) avion1.SetVelocidad(velocidadOriginal);
-        //                else break;
-        //            }
-        //        }
-        //        if (avionResuelto != null) break; // Detener la búsqueda al encontrar la primera solución
-        //    }
-
-        //    return avionResuelto;
-        //}
-
+        /// <summary>
+        /// Intenta resolver los conflictos mediante cambios en velocidades de 50% a 150%.
+        /// </summary>
+        /// <returns></returns>
         public int IntentarResolverConflictos()
         {
-            // 1) Guardamos las velocidades originales para no salirnos nunca del margen 50% - 150%
+            // Guardamos las velocidades originales para no salirnos nunca del margen 50% - 150%
             List<double> velocidadesOriginales = new List<double>();
             foreach (FlightPlan plan in this.lista)
             {
                 velocidadesOriginales.Add(plan.GetVelocidad());
             }
 
-            // 2) Lista de factores a probar, ordenados de menor a mayor cambio:
-            //    0.995, 1.005, 0.990, 1.010, ... 0.500, 1.500
-            //    Así, ante dos soluciones igual de buenas, nos quedamos con la que cambia menos la velocidad.
+            // Lista de factores a probar, ordenados de menor a mayor cambio:
             List<double> factores = new List<double>();
             for (int paso = 1; paso <= 100; paso++)
             {
@@ -429,7 +399,7 @@ namespace FlightLib
                 factores.Add(1 + paso * 0.005);
             }
 
-            // 3) Mientras queden conflictos y todavía podamos mejorar, buscamos el mejor cambio
+            // Mientras queden conflictos y todavía podamos mejorar, buscamos el mejor cambio
             int conflictosActuales = this.ContarConflictos();
             bool mejora = true;
 
@@ -466,7 +436,7 @@ namespace FlightLib
                     }
                 }
 
-                // 4) Si hemos encontrado un cambio que mejora, lo aplicamos y volvemos a empezar
+                // Si hemos encontrado un cambio que mejora, lo aplicamos y volvemos a empezar
                 if (mejorAvion != -1)
                 {
                     this.lista[mejorAvion].SetVelocidad(mejorVelocidad);
