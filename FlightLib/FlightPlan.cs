@@ -1,36 +1,32 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FlightLib
 {
     public class FlightPlan
     {
-        // Atributos
-
-        string id; // identificador
-        string aerolinea; // aerolinea
-        Position initialPosition; // posicion inicial
-        Position currentPosition; // posicion PosActual
-        Position finalPosition; // posicion final
+        string id;
+        string operador;
+        Position initialPosition;
+        Position currentPosition; 
+        Position finalPosition; 
         double velocidad;
 
         // ==================================== CONSTRUCTORES ==================================== //
         public FlightPlan(string id, double cpx, double cpy, double fpx, double fpy, double velocidad)
         {
             this.id = id;
+            this.operador = "Desconocido";
             this.initialPosition = new Position(cpx, cpy);
             this.currentPosition = new Position(cpx, cpy);
             this.finalPosition = new Position(fpx, fpy);
             this.velocidad = velocidad;
         }
 
-        public FlightPlan(string id, string aerolinea, double cpx, double cpy, double fpx, double fpy, double velocidad)
+        public FlightPlan(string id, string operador, double cpx, double cpy, double fpx, double fpy, double velocidad)
         {
+            if (operador != null && operador != "") { this.operador = operador; }
+            else { this.operador = "Desconocido"; }
             this.id = id;
-            this.aerolinea = aerolinea;
             this.initialPosition = new Position(cpx, cpy);
             this.currentPosition = new Position(cpx, cpy);
             this.finalPosition = new Position(fpx, fpy);
@@ -84,6 +80,12 @@ namespace FlightLib
 
         public void SetVelocidad(double velocidad)
         { this.velocidad = velocidad; }
+
+        public string GetOperador()
+        { return this.operador; }
+
+        public void SetOperador(string operador)
+        { this.operador = operador; }
 
         // ==================================== MOVIMIENTO Y COLISIONES ==================================== //
         /// <summary>

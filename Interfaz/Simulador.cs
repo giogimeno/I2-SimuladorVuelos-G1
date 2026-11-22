@@ -47,7 +47,6 @@ namespace Interfaz
                                 new PointF(-12, 0), new PointF(-14, 6), new PointF(-12, 6), new PointF(-9, 2),
                                 new PointF(-4, 3), new PointF(-6, 14), new PointF(-2, 14), new PointF(4, 3) };
 
-
         public Simulador()
         {
             InitializeComponent();
@@ -70,12 +69,14 @@ namespace Interfaz
             labelAlarma.Visible = false;
             panelSimulador.Controls.Add(labelAlarma);
         }
+
         public void DarPlanes(FlightPlanList listaPlanes)
         {
             this.listaPlanes = listaPlanes;
             this.tiempo = listaPlanes.GetTiempo();
             this.distancia = listaPlanes.GetDistanciaSeguridad();
         }
+
         private void Simulador_Load(object sender, EventArgs e)
         {
             int i = 0;
@@ -105,6 +106,7 @@ namespace Interfaz
                 i++;
             }
         }
+
         private void DibujarAvion(Graphics g, float x, float y, float angulo)
         // Dibuja un avión en la posición (x, y), girado "angulo" grados hacia donde vuela
         {
@@ -114,6 +116,7 @@ namespace Interfaz
             g.DrawPolygon(penContorno, formaAvion);
             g.ResetTransform();           // volvemos al origen normal
         }
+
         private void panelSimulador_MouseClick(object sender, MouseEventArgs e)
         // Si se hace clic encima de un avión, enseña su información
         {
@@ -135,9 +138,14 @@ namespace Interfaz
             }
         }
 
+        /// <summary>
+        /// Dibuja la cuadrícula de radar, el texto de información y, para cada vuelo, su ruta,
+        /// su círculo de seguridad con sombreado, el avión y su etiqueta
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void panelSimulador_Paint(object sender, PaintEventArgs e)
-        // Dibuja la cuadrícula de radar, el texto de información y, para cada vuelo, su ruta,
-        // su círculo de seguridad con sombreado, el avión y su etiqueta
+        
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -202,9 +210,10 @@ namespace Interfaz
                 int x_centro = XEsquina - diametro / 2;    // Ajustar la posición para centrar el círculo
                 int y_centro = YEsquina - diametro / 2;
 
-                g.DrawLine(PenLinea, XEsquina, YEsquina,
-                                  Convert.ToInt32(plan.GetFinalPosition().GetX()),
-                                  Convert.ToInt32(plan.GetFinalPosition().GetY()));
+                g.DrawLine(PenLinea,Convert.ToInt32(plan.GetInitialPosition().GetX()),
+                                    Convert.ToInt32(plan.GetInitialPosition().GetY()),
+                                    Convert.ToInt32(plan.GetFinalPosition().GetX()),
+                                    Convert.ToInt32(plan.GetFinalPosition().GetY()));
 
 
                 bool enConflicto = false;
@@ -242,6 +251,7 @@ namespace Interfaz
                 i++;
             }
         }
+
         private void mover_Click(object sender, EventArgs e)
         {
             pasos++;
@@ -251,6 +261,7 @@ namespace Interfaz
             panelSimulador.Invalidate();
             ComprobarAlarma();
         }
+
         private void timer1_Tick(object sender, EventArgs e)
         {
             pasos++;

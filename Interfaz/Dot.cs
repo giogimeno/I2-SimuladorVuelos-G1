@@ -16,9 +16,14 @@ namespace Interfaz
     {
         PictureBox newpic;
         int size;
-
         FlightPlan planvuelo;
 
+        /// <summary>
+        /// Constructor del punto, que representa a un plan de vuelo en la pantalla del simulador
+        /// </summary>
+        /// <param name="pos"></param>
+        /// <param name="size"></param>
+        /// <param name="planvuelo"></param>
         public Dot(Position pos, int size, FlightPlan planvuelo)  //el dot también tiene que recibir el flightplan del avión que representa
         {
             this.size = size;
@@ -40,12 +45,21 @@ namespace Interfaz
 
         }
 
+        /// <summary>
+        /// Llama al formulario de Información del Plan de Vuelo
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void evento(object sender, EventArgs e)
         {
             InformacionAvion form = new InformacionAvion(planvuelo);
             form.ShowDialog();
         }
 
+        /// <summary>
+        /// Actualiza la posicion del punto a la posicion dada
+        /// </summary>
+        /// <param name="pos"></param>
         public void SetPosition(Position pos)
         {
             try
@@ -69,16 +83,6 @@ namespace Interfaz
                 MessageBoxIcon.Warning);
             }
             
-        }
-
-        public void SetSize(int size)
-        {
-            newpic.Size = new Size(size, size);
-        }
-
-        public PictureBox GetDot()
-        {
-            return newpic;
         }
     }
 }

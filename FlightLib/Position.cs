@@ -9,7 +9,7 @@ namespace FlightLib
 {
     public class Position
     {
-        // Atributos
+        // Atributos 
         double x;
         double y; 
 

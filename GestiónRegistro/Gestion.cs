@@ -11,7 +11,10 @@ namespace GestiónRegistro
     public class Gestion
     {
         private SQLiteConnection conexion;
-
+        
+        /// <summary>
+        /// Inicia la base de datos
+        /// </summary>
         public void Iniciar()
         {
             string dataSource = "Data Source=registroProyecto";
@@ -19,12 +22,20 @@ namespace GestiónRegistro
             conexion.Open();
         }
 
+        /// <summary>
+        /// Cierra la base de datos
+        /// </summary>
         public void Cerrar()
         {
             conexion.Close();
         }
 
-        //Función para ver si la cuenta introducida ya existen
+        /// <summary>
+        /// Devuelve el resultado de si una cuenta ya existe para autenticarla.
+        /// </summary>
+        /// <param name="usuario"></param>
+        /// <param name="contraseña"></param>
+        /// <returns></returns>
         public int EncontrarCuenta(string usuario, string contraseña)
         {
             DataTable dt = new DataTable();
@@ -44,7 +55,11 @@ namespace GestiónRegistro
             }
         }
 
-        //Función para encontrar un usuario por su nombre de usuario, ver si el nombre de usuario ya está cogido
+        /// <summary>
+        /// Encuentra un usuario por su nombre de usuario, y ve si el nombre de usuario ya está cogido
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
         public int EncontrarUsername(string username)
         {
             DataTable dt = new DataTable();
@@ -64,6 +79,12 @@ namespace GestiónRegistro
             }
         }
 
+        /// <summary>
+        /// Añade un usuario a la base de datos
+        /// </summary>
+        /// <param name="username"></param>
+        /// <param name="password"></param>
+        /// <returns></returns>
         public int AddUsuario(string username, string password)
         {
             int resultado = EncontrarCuenta(username, password);
@@ -79,7 +100,7 @@ namespace GestiónRegistro
                 return -2;  //Significa que que ya hay un usario registrado con ese nombre de usuario
             }
 
-            //si es cualquier otro resultado pue se añade el usuario al registrarse
+            //si es cualquier otro resultado, se añade el usuario al registrarse
 
             else
             {

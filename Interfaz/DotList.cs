@@ -7,7 +7,7 @@ using FlightLib;
 
 namespace Interfaz
 {
-    internal class DotList
+    public class DotList
     {
         List<Dot> listaPuntos = new List<Dot>();
 
@@ -20,6 +20,10 @@ namespace Interfaz
         public int GetNum()
         { return this.listaPuntos.Count; }
 
+        /// <summary>
+        /// Actualiza todas las posiciones de los puntos mostrados en pantalla con la lista de los planes de vuelo dados.
+        /// </summary>
+        /// <param name="listaPlanes"></param>
         public void ActualizarPosiciones(FlightPlanList listaPlanes)
         {
             for (int i = 0; i < listaPlanes.GetNum(); i++)

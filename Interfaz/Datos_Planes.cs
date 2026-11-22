@@ -28,13 +28,14 @@ namespace Interfaz
             try
             {
                 string id = plan1Id.Text;
+                string airline = airlineTB.Text;
                 double x1 = Convert.ToDouble(plan1XInicio.Text);
                 double y1 = Convert.ToDouble(plan1YInicio.Text);
                 double x2 = Convert.ToDouble(plan1XFinal.Text);
                 double y2 = Convert.ToDouble(plan1YFinal.Text);
                 double v = Convert.ToDouble(plan1Vel.Text);
 
-                FlightPlan plan = new FlightPlan(id, x1, y1, x2, y2, v);
+                FlightPlan plan = new FlightPlan(id, airline, x1, y1, x2, y2, v);
 
                 if (plan.GetActualPosition().GetX() == plan.GetFinalPosition().GetX() && plan.GetActualPosition().GetY() == plan.GetFinalPosition().GetY())
                 {
@@ -52,6 +53,7 @@ namespace Interfaz
                     listaPlanes.AddFlightPlan(plan);
                     MessageBox.Show("Plan de vuelo agregado correctamente.");
                     plan1Id.Text = "";
+                    airlineTB.Text = "";
                     plan1XInicio.Text = "";
                     plan1YInicio.Text = "";
                     plan1XFinal.Text = "";
@@ -77,12 +79,12 @@ namespace Interfaz
         public FlightPlanList DamePlanes()
         {
             return listaPlanes;
-            
         }
 
         private void autoRelleno_Click(object sender, EventArgs e)
         {
             plan1Id.Text = "A1";
+            airlineTB.Text = "Aerolínea";
             plan1XInicio.Text = "100";
             plan1YInicio.Text = "100";
             plan1XFinal.Text = "300";
@@ -125,6 +127,11 @@ namespace Interfaz
             {
                 MessageBox.Show("Archivo no encotrado.");
             }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

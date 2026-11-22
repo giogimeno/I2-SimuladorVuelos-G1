@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace FlightLib
 {
-    public class FlightPlanList
+    public class FlightPlanList 
     {
         
         List<FlightPlan> lista = new List<FlightPlan>();

@@ -62,11 +62,12 @@ namespace Interfaz
                 vuelostabla.Rows.Add();
 
                 vuelostabla.Rows[i].Cells[0].Value = planes.GetFlightPlan(i).GetId();
-                vuelostabla.Rows[i].Cells[1].Value = Convert.ToInt32(planes.GetFlightPlan(i).GetActualPosition().GetX());
-                vuelostabla.Rows[i].Cells[2].Value = Convert.ToInt32(planes.GetFlightPlan(i).GetActualPosition().GetY());
-                vuelostabla.Rows[i].Cells[3].Value = planes.GetFlightPlan(i).GetFinalPosition().GetX();
-                vuelostabla.Rows[i].Cells[4].Value = planes.GetFlightPlan(i).GetFinalPosition().GetY();
-                vuelostabla.Rows[i].Cells[5].Value = planes.GetFlightPlan(i).GetVelocidad();
+                vuelostabla.Rows[i].Cells[1].Value = planes.GetFlightPlan(i).GetOperador();
+                vuelostabla.Rows[i].Cells[2].Value = Convert.ToInt32(planes.GetFlightPlan(i).GetActualPosition().GetX());
+                vuelostabla.Rows[i].Cells[3].Value = Convert.ToInt32(planes.GetFlightPlan(i).GetActualPosition().GetY());
+                vuelostabla.Rows[i].Cells[4].Value = planes.GetFlightPlan(i).GetFinalPosition().GetX();
+                vuelostabla.Rows[i].Cells[5].Value = planes.GetFlightPlan(i).GetFinalPosition().GetY();
+                vuelostabla.Rows[i].Cells[6].Value = planes.GetFlightPlan(i).GetVelocidad();
                 vuelostabla.ReadOnly = true;
                 vuelostabla.AllowUserToAddRows = false;
                 vuelostabla.AllowUserToDeleteRows = false;

@@ -6,11 +6,14 @@ using System.Threading.Tasks;
 
 namespace FlightLib
 {
+    /// <summary>
+    /// Clase unicamente para expresar el resultado de una prediccion de colisiones
+    /// </summary>
     public class ResultadoPrediccionColisiones
     {
         public bool HayColision;
         public double Tiempo;         // Instante t de máxima aproximación (segundos)
-        public double DistanciaMinima;  // Distancia física mínima a la que se cruzan (píxeles)
+        public double DistanciaMinima;  // Distancia física mínima a la que se cruzan
 
         public ResultadoPrediccionColisiones(double tiempo, double distanciaMinima, bool hayColision)
         {
@@ -18,6 +21,8 @@ namespace FlightLib
             this.DistanciaMinima = distanciaMinima;
             this.HayColision = hayColision;
         }
+
+        // ==================================== SETS Y GETS ==================================== //
         public double GetTiempo()
         { return Tiempo; }
 
@@ -26,14 +31,5 @@ namespace FlightLib
 
         public bool GetHayColision()
         { return HayColision; } 
-
-        private void SetTiempo(double tiempo)
-        { this.Tiempo = tiempo; }
-
-        private void SetDistanciaMinima(double distancia)
-        { this.DistanciaMinima = distancia; }
-
-        private void SetHayColision(bool hayColision)
-        { this.HayColision = hayColision; }
     }
 }

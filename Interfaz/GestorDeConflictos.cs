@@ -8,8 +8,10 @@ using System.Windows.Forms;
 
 namespace Interfaz
 {
-    // GestorDeConflictos usa la librería FlightLib para gestionar los conflictos de colisión entre aviones.
-    // En esta clase NO se realizan cálculos. 
+    /// <summary>
+    /// GestorDeConflictos usa la librería FlightLib para gestionar los conflictos de colisión entre aviones.
+    /// En esta clase NO se realizan cálculos. 
+    /// </summary>
     public class GestorDeConflictos
     {
         private FlightPlanList listaPlanes;
@@ -19,6 +21,9 @@ namespace Interfaz
             this.listaPlanes = listaPlanes;
         }
 
+        /// <summary>
+        /// Gestiona todos los conflictos y guia al usuario en la resolucion de estos
+        /// </summary>
         public void GestionarConflictos()
         {
             if (!listaPlanes.ExisteConflictoConCualquiera())

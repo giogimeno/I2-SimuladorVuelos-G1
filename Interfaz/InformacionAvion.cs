@@ -24,6 +24,7 @@ namespace Interfaz
             //Ahora rellenamos la tabla con la info del flightplan que ha recibido nuestra función
 
             tablainfo.Rows.Add("Identificador", planvuelo.GetId());
+            tablainfo.Rows.Add("Operador", planvuelo.GetOperador());
             tablainfo.Rows.Add("Velocidad", Convert.ToInt32(planvuelo.GetVelocidad()));
             tablainfo.Rows.Add("Posición actual X", Convert.ToInt16(planvuelo.GetActualPosition().GetX()));
             tablainfo.Rows.Add("Posición actual Y", Convert.ToInt16(planvuelo.GetActualPosition().GetY()));

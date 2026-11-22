@@ -5,6 +5,9 @@ using System.Windows.Forms;
 
 namespace Interfaz
 {
+    /// <summary>
+    /// Clase para gestionar el tema oscuro de toda la aplicación
+    /// </summary>
     public class TemaOscuro
     {
         Color fondo = Color.FromArgb(20, 25, 35);

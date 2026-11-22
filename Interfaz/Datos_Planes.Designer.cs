@@ -43,23 +43,26 @@
             this.button1 = new System.Windows.Forms.Button();
             this.autoRelleno = new System.Windows.Forms.Button();
             this.cargarArchivoButton = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
+            this.airlineTB = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(181, 47);
+            this.label1.Location = new System.Drawing.Point(45, 35);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(68, 25);
+            this.label1.Size = new System.Drawing.Size(261, 25);
             this.label1.TabIndex = 0;
-            this.label1.Text = "PLAN";
+            this.label1.Text = "CREAR PLAN DE VUELO";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 89);
+            this.label3.Location = new System.Drawing.Point(12, 105);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(113, 20);
             this.label3.TabIndex = 2;
@@ -87,7 +90,7 @@
             // 
             // plan1Id
             // 
-            this.plan1Id.Location = new System.Drawing.Point(169, 87);
+            this.plan1Id.Location = new System.Drawing.Point(169, 105);
             this.plan1Id.Name = "plan1Id";
             this.plan1Id.Size = new System.Drawing.Size(94, 22);
             this.plan1Id.TabIndex = 5;
@@ -178,11 +181,30 @@
             this.cargarArchivoButton.UseVisualStyleBackColor = true;
             this.cargarArchivoButton.Click += new System.EventHandler(this.button2_Click);
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(12, 79);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(87, 20);
+            this.label2.TabIndex = 25;
+            this.label2.Text = "Operador";
+            // 
+            // airlineTB
+            // 
+            this.airlineTB.Location = new System.Drawing.Point(169, 77);
+            this.airlineTB.Name = "airlineTB";
+            this.airlineTB.Size = new System.Drawing.Size(94, 22);
+            this.airlineTB.TabIndex = 26;
+            // 
             // Datos_Planes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(347, 450);
+            this.Controls.Add(this.airlineTB);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.cargarArchivoButton);
             this.Controls.Add(this.autoRelleno);
             this.Controls.Add(this.button1);
@@ -223,5 +245,7 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button autoRelleno;
         private System.Windows.Forms.Button cargarArchivoButton;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox airlineTB;
     }
 }
