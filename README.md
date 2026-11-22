@@ -20,3 +20,4 @@ Jacob Torres
 
 - Video Versión v0.0: https://youtu.be/Rt3KKJuQHB0
 - Video Versión v1.0: https://youtu.be/8wpc1OL2JXo
+- Video Versión v2.0: https://youtu.be/dsovRZmVwFg
