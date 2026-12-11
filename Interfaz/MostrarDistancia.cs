@@ -51,6 +51,9 @@ namespace Interfaz
 
                 distanciaGrid.RowHeadersVisible = false;
 
+                foreach (DataGridViewColumn columna in distanciaGrid.Columns)
+                { columna.SortMode = DataGridViewColumnSortMode.NotSortable; }
+
                 distanciaGrid.AllowUserToAddRows = false;
                 distanciaGrid.AllowUserToResizeRows = false;
                 distanciaGrid.AllowUserToResizeColumns = false;

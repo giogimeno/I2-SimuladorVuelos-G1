@@ -74,6 +74,8 @@ namespace Interfaz
 
                 i = i + 1;
             }
+            foreach (DataGridViewColumn columna in vuelostabla.Columns)
+            { columna.SortMode = DataGridViewColumnSortMode.NotSortable; }
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
         }

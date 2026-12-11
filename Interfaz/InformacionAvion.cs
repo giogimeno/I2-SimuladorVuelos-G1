@@ -30,6 +30,8 @@ namespace Interfaz
             tablainfo.Rows.Add("Posición actual Y", Convert.ToInt16(planvuelo.GetActualPosition().GetY()));
             tablainfo.Rows.Add("Posición final X", Convert.ToInt16(planvuelo.GetFinalPosition().GetX()));
             tablainfo.Rows.Add("Posición final Y", Convert.ToInt16(planvuelo.GetFinalPosition().GetY()));
+            foreach (DataGridViewColumn columna in tablainfo.Columns)
+            { columna.SortMode = DataGridViewColumnSortMode.NotSortable; }
             tablainfo.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             tablainfo.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             tablainfo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;

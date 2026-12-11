@@ -102,6 +102,8 @@ namespace Interfaz
         {
             OpenFileDialog selector = new OpenFileDialog();
             selector.Filter = "Archivos de texto (*.txt)|*.txt";
+            selector.InitialDirectory = System.IO.Path.Combine(Application.StartupPath, "ejemplos");  
+            selector.RestoreDirectory = true;
 
             int i = 1;
 
