@@ -180,10 +180,6 @@
       <Project>{3b53fcd9-7a68-42ef-a9da-b0628f94a07e}</Project>
       <Name>FlightLib</Name>
     </ProjectReference>
-    <ProjectReference Include="..\GestiónRegistro\GestiónRegistro.csproj">
-      <Project>{f5b04eb3-d382-4ae1-8fec-cdbe960df1fa}</Project>
-      <Name>GestiónRegistro</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Content Include="ejemplos\01-sin-conflictos.txt">
