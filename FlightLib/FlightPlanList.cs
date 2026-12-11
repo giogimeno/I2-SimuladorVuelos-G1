@@ -5,6 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace FlightLib
 {
@@ -117,6 +119,20 @@ namespace FlightLib
             }
         }
 
+        // Límites que se comprueban al leer un fichero (tamaño de la pantalla de simulación)
+        public const double LimiteX = 1150;
+        public const double LimiteY = 700;
+        public const double VelocidadMaxima = 20000;
+        const int MaxErroresMostrados = 10;
+
+        List<string> erroresCarga = new List<string>();
+        int totalErroresCarga = 0;
+
+        /// <summary>
+        /// Texto con los errores de la última carga (una línea por error). Vacío si todo fue bien.
+        /// </summary>
+        public string GetErroresCarga()
+        { return string.Join("\n", erroresCarga); }
 
         // ==================================== CARGA DE ARCHIVOS ==================================== //
 
@@ -126,78 +142,182 @@ namespace FlightLib
         /// <param name="filename">Nombre del archivo a leer</param>
         public int CargarArchivo(string filename)
         {
+            erroresCarga = new List<string>();
+            totalErroresCarga = 0;
+
+            string[] lineas;
             try
-            {
-                StreamReader file = new StreamReader(filename);
-                string line = file.ReadLine();
-                string[] trozos = line.Split('/');
-
-                if (trozos.Length != 2)
-                {
-                    return -1;
-                }
-
-                else
-                {
-                    try
-                    {
-                        this.tiempo = Convert.ToDouble(trozos[0]);
-                        this.distanciaSeguridad = Convert.ToDouble(trozos[1]);
-                    }
-                    catch (FormatException)
-                    {
-                        return -1;
-                    }
-                }
-
-                line = file.ReadLine();
-                FlightPlanList nuevaLista = new FlightPlanList();
-
-                while (line != null)
-                {
-                    trozos = line.Split('/');
-
-                    if (trozos.Length != 6)
-                        return -1;
-
-                    else
-                    {
-                        try
-                        {
-                            string identificador = trozos[0];
-                            double pos0X = Convert.ToDouble(trozos[1]);
-                            double pos0Y = Convert.ToDouble(trozos[2]);
-                            double posFX = Convert.ToDouble(trozos[3]);
-                            double posFY = Convert.ToDouble(trozos[4]);
-                            double velocidad = Convert.ToDouble(trozos[5]);
-
-                            FlightPlan plan = new FlightPlan(identificador, pos0X, pos0Y, posFX, posFY, velocidad);
-
-                            
-                            nuevaLista.AddFlightPlan(plan);
-                        }
-
-                        catch (FormatException)
-                        {
-                            return -1;
-                        }
-                    }
-
-                    line = file.ReadLine();
-                }
-
-                file.Close();
-                lista = nuevaLista.lista;
-                
-                return 0;
-            }
-
+            { lineas = File.ReadAllLines(filename); }
             catch (FileNotFoundException)
             {
+                erroresCarga.Add("No se encuentra el archivo.");
                 return -2;
             }
+            catch (DirectoryNotFoundException)
+            {
+                erroresCarga.Add("No se encuentra la carpeta del archivo.");
+                return -2;
+            }
+            catch (IOException ex)
+            {
+                erroresCarga.Add("No se puede leer el archivo: " + ex.Message);
+                return -1;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                erroresCarga.Add("No se puede leer el archivo: " + ex.Message);
+                return -1;
+            }
 
+            bool hayConfiguracion = false;
+            double nuevoTiempo = 0;
+            double nuevaDistancia = 0;
+            List<FlightPlan> nuevos = new List<FlightPlan>();
+            List<string> idsVistos = new List<string>();      // ids ya leidos (en mayúsculas)
+            List<int> lineasIds = new List<int>();            // línea donde apareció cada uno
+
+            for (int i = 0; i < lineas.Length; i++)
+            {
+                int n = i + 1;                       // número de línea tal y como la ve el usuario
+                string linea = lineas[i].Trim();
+                if (linea == "" || linea.StartsWith("#"))
+                { continue; }
+
+                string[] trozos = linea.Split('/');
+
+                // Primera línea con contenido: tiempo/distancia
+                if (!hayConfiguracion)
+                {
+                    hayConfiguracion = true;
+                    if (trozos.Length != 2)
+                    {
+                        AnotarError(n, "la primera línea debe ser \"tiempo/distancia\" (por ejemplo 10/100).");
+                        continue;
+                    }
+
+                    double t, d;
+                    if (!LeerNumero(trozos[0], out t) || t <= 0)
+                    { AnotarError(n, "el tiempo de ciclo (\"" + trozos[0].Trim() + "\") debe ser un número mayor que 0."); }
+                    else
+                    { nuevoTiempo = t; }
+
+                    if (!LeerNumero(trozos[1], out d) || d <= 0)
+                    { AnotarError(n, "la distancia de seguridad (\"" + trozos[1].Trim() + "\") debe ser un número mayor que 0."); }
+                    else
+                    { nuevaDistancia = d; }
+                    continue;
+                }
+
+                // Resto de líneas: un vuelo
+                if (trozos.Length != 6)
+                {
+                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 6: id/x0/y0/xf/yf/velocidad.");
+                    continue;
+                }
+
+                int erroresAntes = totalErroresCarga;
+
+                string id = trozos[0].Trim();
+                if (!IdValido(id))
+                { AnotarError(n, "el identificador \"" + id + "\" no es válido (de 1 a 20 letras, números, '-' o '_')."); }
+                else
+                {
+                    int posicion = idsVistos.IndexOf(id.ToUpper());   // -1 si todavía no estaba
+                    if (posicion != -1)
+                    { AnotarError(n, "el identificador \"" + id + "\" ya se usó en la línea " + lineasIds[posicion] + "."); }
+                    else
+                    {
+                        idsVistos.Add(id.ToUpper());
+                        lineasIds.Add(n);
+                    }
+                }
+
+                double x0 = LeerCoordenada(trozos[1], "x inicial", LimiteX, n);
+                double y0 = LeerCoordenada(trozos[2], "y inicial", LimiteY, n);
+                double xf = LeerCoordenada(trozos[3], "x final", LimiteX, n);
+                double yf = LeerCoordenada(trozos[4], "y final", LimiteY, n);
+
+                double v;
+                if (!LeerNumero(trozos[5], out v) || v <= 0 || v > VelocidadMaxima)
+                { AnotarError(n, "la velocidad (\"" + trozos[5].Trim() + "\") debe ser un número mayor que 0 y como mucho " + VelocidadMaxima + "."); }
+
+                if (totalErroresCarga == erroresAntes && x0 == xf && y0 == yf)
+                { AnotarError(n, "la posición inicial y la final son la misma."); }
+
+                if (totalErroresCarga == erroresAntes)
+                { nuevos.Add(new FlightPlan(id, x0, y0, xf, yf, v)); }
+            }
+
+            if (!hayConfiguracion)
+            { AnotarError(1, "el archivo está vacío."); }
+            else if (nuevos.Count == 0 && totalErroresCarga == 0)
+            { AnotarError(lineas.Length, "el archivo no contiene ningún vuelo."); }
+
+            if (totalErroresCarga > MaxErroresMostrados)
+            { erroresCarga.Add("... y " + (totalErroresCarga - MaxErroresMostrados) + " errores más."); }
+
+            if (totalErroresCarga > 0)
+            { return -1; }   // la lista actual no se ha tocado
+
+            this.tiempo = nuevoTiempo;
+            this.distanciaSeguridad = nuevaDistancia;
+            this.lista = nuevos;
+            this.StackPosiciones.Clear();   // el historial de "retroceder" era de los vuelos anteriores
+            return 0;
         }
+
+        private void AnotarError(int linea, string texto)
+        {
+            totalErroresCarga++;
+            if (totalErroresCarga <= MaxErroresMostrados)
+            { erroresCarga.Add("Línea " + linea + ": " + texto); }
+        }
+
+        private double LeerCoordenada(string texto, string nombre, double limite, int linea)
+        {
+            double valor;
+            if (!LeerNumero(texto, out valor))
+            {
+                AnotarError(linea, "la coordenada " + nombre + " (\"" + texto.Trim() + "\") no es un número.");
+                return 0;
+            }
+            if (valor < 0 || valor > limite)
+            {
+                AnotarError(linea, "la coordenada " + nombre + " (" + valor.ToString(CultureInfo.InvariantCulture) + ") está fuera de la pantalla (de 0 a " + limite + ").");
+                return 0;
+            }
+            return valor;
+        }
+
+        // Un id es válido si tiene de 1 a 20 caracteres y todos son letras, números, '-' o '_'
+        private static bool IdValido(string id)
+        {
+            if (id.Length < 1 || id.Length > 20)
+            { return false; }
+
+            for (int i = 0; i < id.Length; i++)
+            {
+                char c = id[i];
+                bool esLetra = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+                bool esNumero = c >= '0' && c <= '9';
+                if (!esLetra && !esNumero && c != '-' && c != '_')
+                { return false; }
+            }
+            return true;
+        }
+
+        // Número con punto o coma decimal; rechaza texto, vacíos, NaN e infinitos
+        private static bool LeerNumero(string texto, out double valor)
+        {
+            valor = 0;
+            texto = texto.Trim().Replace(',', '.');
+            if (texto.Length == 0)
+            { return false; }
+            if (!double.TryParse(texto, NumberStyles.Float, CultureInfo.InvariantCulture, out valor))
+            { return false; }
+            return !double.IsNaN(valor) && !double.IsInfinity(valor);
+        }
+
 
         /// <summary>
         /// Guarda en el archivo especificado los datos de los planes de vuelo en la lista

@@ -381,7 +381,7 @@ namespace Interfaz
                 }
                 if (i == -1)
                 {
-                    MessageBox.Show("Error al cargar el archivo. Formato de archivo incorrecto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("El archivo no se ha podido cargar:\n\n" + listaPlanes.GetErroresCarga(), "Archivo no válido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 else if (i == -2)
                 {
