@@ -28,6 +28,7 @@ namespace Interfaz
         int moverParar = 0;
 
         int pasos = 0; // ciclos de simulación que llevamos
+        VuelosActivos ventanaVuelos = null;   // ventana con la lista de vuelos activos (null mientras no se haya abierto)
 
         Pen penCuadricula = new Pen(Color.FromArgb(70, Color.LimeGreen), 1F);
         Pen penAnillo = new Pen(Color.FromArgb(50, Color.LimeGreen), 1F);
@@ -53,6 +54,11 @@ namespace Interfaz
             this.DoubleBuffered = true;
             typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
             panelSimulador.MouseClick += new MouseEventHandler(panelSimulador_MouseClick);
+
+            // Opción nueva en el menú: abre la lista de vuelos activos
+            ToolStripMenuItem opcionVuelos = new ToolStripMenuItem("Vuelos activos");
+            opcionVuelos.Click += new EventHandler(vuelosActivosToolStripMenuItem_Click);
+            archivoToolStripMenuItem.DropDownItems.Add(opcionVuelos);
 
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
@@ -123,6 +129,10 @@ namespace Interfaz
         {
             int i = 0;
             bool encontrado = false;
+            if (ventanaVuelos != null && !ventanaVuelos.IsDisposed)
+            { 
+                ventanaVuelos.Seleccionar(listaPlanes.GetFlightPlan(i));  // también se elige en la lista
+            }
             while (i < listaPlanes.GetNum() && !encontrado)
             {
                 Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
@@ -132,8 +142,16 @@ namespace Interfaz
                 if (dx * dx + dy * dy < 15 * 15)   // a menos de 15 píxeles del avión
                 {
                     encontrado = true;
-                    InformacionAvion form = new InformacionAvion(listaPlanes.GetFlightPlan(i));
-                    form.ShowDialog();
+                    if (ventanaVuelos != null && !ventanaVuelos.IsDisposed)
+                    {
+                        // La lista de vuelos activos está abierta: se elige ahí y no se abre la ventana de siempre
+                        ventanaVuelos.Seleccionar(listaPlanes.GetFlightPlan(i));
+                    }
+                    else
+                    {
+                        InformacionAvion form = new InformacionAvion(listaPlanes.GetFlightPlan(i));
+                        form.ShowDialog();
+                    }
                 }
                 i++;
             }
@@ -261,6 +279,7 @@ namespace Interfaz
             panelSimulador.Refresh();
             panelSimulador.Invalidate();
             ComprobarAlarma();
+            ActualizarVuelosActivos();
         }
 
         private void timer1_Tick(object sender, EventArgs e)
@@ -271,6 +290,7 @@ namespace Interfaz
             panelSimulador.Refresh();
             panelSimulador.Invalidate();
             ComprobarAlarma();
+            ActualizarVuelosActivos();
         }
 
         private void auto_Click(object sender, EventArgs e)
@@ -301,6 +321,7 @@ namespace Interfaz
             listaPlanes.Reset();
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();
+            ActualizarVuelosActivos();
         }
 
         private void panelSimulador_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -381,6 +402,7 @@ namespace Interfaz
                     listaPuntos.ActualizarPosiciones(listaPlanes);    // (ya no se hace Reset: los vuelos se quedan donde estaban)
                     panelSimulador.Refresh();
                     ComprobarAlarma();
+                    ActualizarVuelosActivos();
 
 
                     MessageBox.Show("Planes de vuelo cargados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -473,7 +495,30 @@ namespace Interfaz
             }
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();
+            ActualizarVuelosActivos();
 
+        }
+        // ===== LISTA DE VUELOS ACTIVOS =====
+
+        private void vuelosActivosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (ventanaVuelos == null || ventanaVuelos.IsDisposed)
+            {
+                ventanaVuelos = new VuelosActivos(listaPlanes);
+                ventanaVuelos.Show(this);   // Show y no ShowDialog: se puede seguir usando el simulador
+            }
+            else
+            {
+                ventanaVuelos.Focus();      // ya estaba abierta
+            }
+            ventanaVuelos.Actualizar();
+        }
+
+        // Refresca la lista si la ventana está abierta (se llama después de cada cambio en la simulación)
+        private void ActualizarVuelosActivos()
+        {
+            if (ventanaVuelos != null && !ventanaVuelos.IsDisposed)
+            { ventanaVuelos.Actualizar(); }
         }
     }
 }

@@ -125,6 +125,9 @@
     </Compile>
     <Compile Include="GestorDeConflictos.cs" />
     <Compile Include="TemaOscuro.cs" />
+    <Compile Include="VuelosActivos.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <EmbeddedResource Include="CambiarVel.resx">
       <DependentUpon>CambiarVel.cs</DependentUpon>
     </EmbeddedResource>
@@ -167,6 +170,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Simulador.resx">
       <DependentUpon>Simulador.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VuelosActivos.resx">
+      <DependentUpon>VuelosActivos.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
