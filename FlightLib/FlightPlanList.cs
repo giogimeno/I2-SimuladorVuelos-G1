@@ -209,9 +209,12 @@ namespace FlightLib
                 }
 
                 // Resto de líneas: un vuelo
-                if (trozos.Length != 6)
+
+                Console.WriteLine("Línea: " + linea);
+                Console.WriteLine("Campos: " + trozos.Length);
+                if (trozos.Length != 7)
                 {
-                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 6: id/x0/y0/xf/yf/velocidad.");
+                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 7: id/x0/y0/xf/yf/velocidad/operador.");
                     continue;
                 }
 
@@ -245,7 +248,8 @@ namespace FlightLib
                 { AnotarError(n, "la posición inicial y la final son la misma."); }
 
                 if (totalErroresCarga == erroresAntes)
-                { nuevos.Add(new FlightPlan(id, x0, y0, xf, yf, v)); }
+                {   string compania = trozos[6].Trim();
+                    nuevos.Add(new FlightPlan(id, compania, x0, y0, xf, yf, v)); }
             }
 
             if (!hayConfiguracion)
@@ -337,7 +341,8 @@ namespace FlightLib
                 {
                     file.WriteLine(lista[i].GetId() + "/" + lista[i].GetActualPosition().GetX() + "/" + lista[i].GetActualPosition().GetY() +
                                                  "/" + lista[i].GetFinalPosition().GetX() + "/" + lista[i].GetFinalPosition().GetY() +
-                                                 "/" + lista[i].GetVelocidad());
+                                                 "/" + lista[i].GetVelocidad() + 
+                                                 "/" + lista[i].GetOperador());
                     i++;
 
                 }
