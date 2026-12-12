@@ -102,6 +102,8 @@ namespace Interfaz
         {
             OpenFileDialog selector = new OpenFileDialog();
             selector.Filter = "Archivos de texto (*.txt)|*.txt";
+            selector.InitialDirectory = System.IO.Path.Combine(Application.StartupPath, "ejemplos");  
+            selector.RestoreDirectory = true;
 
             int i = 1;
 
@@ -120,7 +122,8 @@ namespace Interfaz
 
             else if (i == -1)
             {
-                MessageBox.Show("Error con el formato del archivo");
+                MessageBox.Show("El archivo no se ha podido cargar:\n\n" + listaPlanes.GetErroresCarga(),
+                                 "Archivo no válido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
             else if (i == -2)

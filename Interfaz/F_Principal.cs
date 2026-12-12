@@ -136,5 +136,11 @@ namespace Interfaz
             form.ShowDialog();
 
         }
+
+        private void gestionarCompañíasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CompañiasForm form = new CompañiasForm();
+            form.ShowDialog();
+        }
     }
 }

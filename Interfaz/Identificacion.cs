@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using GestiónRegistro;
+using FlightLib;
 
 namespace Interfaz
 {
@@ -26,18 +26,43 @@ namespace Interfaz
             string username = usuarioBox.Text;
             string password = contraseñaBox.Text;
 
-            int resultado = mi_base.EncontrarCuenta(username, password);
-
-            if (resultado == 0)
+            if (username == "" || password == "")  // si están vacíos los campos de usuario o contraseña
             {
-                mi_base.Cerrar();
-                result = 0;
-                Close();
+                MessageBox.Show("Introduzca usuario y contraseña");  
             }
 
             else
             {
-                MessageBox.Show("Usuario o contraseña incorrectas");
+                int resultado = mi_base.EncontrarCuenta(username, password);
+
+                if (resultado == 0)  // si encuentra la cuenta
+                {
+                    mi_base.Cerrar();
+                    result = 0;
+                    Close();
+                }
+
+                else
+                {
+                    int existe = mi_base.EncontrarUsername(username);
+
+                    if (existe == -1)  // si el usuario no existe le damos la opción de registrarse
+                    {
+                        DialogResult respuesta = MessageBox.Show("Este usuario no existe. ¿Desea registrarlo?",
+                                                                 "Usuario no registrado", MessageBoxButtons.YesNo);
+                        if (respuesta == DialogResult.Yes)
+                        {
+                            RegistroForm registro = new RegistroForm();
+                            registro.RellenarDatos(username, password);
+                            registro.ShowDialog();
+                        }
+                    }
+
+                    else
+                    {
+                        MessageBox.Show("Contraseña incorrecta");
+                    }
+                }
             }
         }
 

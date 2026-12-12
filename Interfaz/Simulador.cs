@@ -340,6 +340,8 @@ namespace Interfaz
             SaveFileDialog saveFileDialog = new SaveFileDialog();
             saveFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
             saveFileDialog.Title = "Guardar planes de vuelo";
+            saveFileDialog.InitialDirectory = System.IO.Path.Combine(Application.StartupPath, "ejemplos");
+            saveFileDialog.RestoreDirectory = true;
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
                 string rutaArchivo = saveFileDialog.FileName;
@@ -361,6 +363,8 @@ namespace Interfaz
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
             openFileDialog.Title = "Cargar planes de vuelo";
+            openFileDialog.InitialDirectory = System.IO.Path.Combine(Application.StartupPath, "ejemplos");
+            openFileDialog.RestoreDirectory = true;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 string rutaArchivo = openFileDialog.FileName;
@@ -377,7 +381,7 @@ namespace Interfaz
                 }
                 if (i == -1)
                 {
-                    MessageBox.Show("Error al cargar el archivo. Formato de archivo incorrecto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("El archivo no se ha podido cargar:\n\n" + listaPlanes.GetErroresCarga(), "Archivo no válido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 else if (i == -2)
                 {

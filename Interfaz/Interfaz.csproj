@@ -56,6 +56,12 @@
     <Compile Include="CambiarVel.Designer.cs">
       <DependentUpon>CambiarVel.cs</DependentUpon>
     </Compile>
+    <Compile Include="CompañiasForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CompañiasForm.Designer.cs">
+      <DependentUpon>CompañiasForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Datos_Planes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -122,6 +128,9 @@
     <EmbeddedResource Include="CambiarVel.resx">
       <DependentUpon>CambiarVel.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CompañiasForm.resx">
+      <DependentUpon>CompañiasForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Datos_Planes.resx">
       <DependentUpon>Datos_Planes.cs</DependentUpon>
     </EmbeddedResource>
@@ -180,10 +189,26 @@
       <Project>{3b53fcd9-7a68-42ef-a9da-b0628f94a07e}</Project>
       <Name>FlightLib</Name>
     </ProjectReference>
-    <ProjectReference Include="..\GestiónRegistro\GestiónRegistro.csproj">
-      <Project>{f5b04eb3-d382-4ae1-8fec-cdbe960df1fa}</Project>
-      <Name>GestiónRegistro</Name>
-    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ejemplos\01-sin-conflictos.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ejemplos\02-cruce-en-X.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ejemplos\03-cuatro-vuelos.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ejemplos\04-un-solo-vuelo.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ejemplos\05-sin-tiempo-ni-distancia.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ejemplos\06-varios-conflictos.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
