@@ -231,9 +231,12 @@ namespace FlightLib
                 }
 
                 // Resto de líneas: un vuelo
-                if (!esPartidaGuardada && trozos.Length != 6)
+
+                Console.WriteLine("Línea: " + linea);
+                Console.WriteLine("Campos: " + trozos.Length);
+                if (trozos.Length != 7)
                 {
-                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 6: id/x0/y0/xf/yf/velocidad.");
+                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 7: id/x0/y0/xf/yf/velocidad/operador.");
                     continue;
                 }
                 if (esPartidaGuardada && trozos.Length != 8 && trozos.Length != 9)
@@ -285,11 +288,8 @@ namespace FlightLib
                 { AnotarError(n, "la posición inicial y la final son la misma."); }
 
                 if (totalErroresCarga == erroresAntes)
-                {
-                    FlightPlan plan = new FlightPlan(id, operador, x0, y0, xf, yf, v);
-                    plan.SetActualPosition(new Position(xa, ya));   // en un fichero normal xa,ya = x0,y0
-                    nuevos.Add(plan);
-                }
+                {   string compania = trozos[6].Trim();
+                    nuevos.Add(new FlightPlan(id, compania, x0, y0, xf, yf, v)); }
             }
 
             if (!hayConfiguracion)
@@ -383,13 +383,10 @@ namespace FlightLib
                 int i = 0;
                 while (i < lista.Count)
                 {
-                    FlightPlan plan = lista[i];
-                    file.WriteLine(plan.GetId().Replace('/', '-') +
-                                   "/" + Texto(plan.GetInitialPosition().GetX()) + "/" + Texto(plan.GetInitialPosition().GetY()) +
-                                   "/" + Texto(plan.GetFinalPosition().GetX()) + "/" + Texto(plan.GetFinalPosition().GetY()) +
-                                   "/" + Texto(plan.GetVelocidad()) +
-                                   "/" + Texto(plan.GetActualPosition().GetX()) + "/" + Texto(plan.GetActualPosition().GetY()) +
-                                   "/" + plan.GetOperador().Replace('/', '-'));
+                    file.WriteLine(lista[i].GetId() + "/" + lista[i].GetActualPosition().GetX() + "/" + lista[i].GetActualPosition().GetY() +
+                                                 "/" + lista[i].GetFinalPosition().GetX() + "/" + lista[i].GetFinalPosition().GetY() +
+                                                 "/" + lista[i].GetVelocidad() + 
+                                                 "/" + lista[i].GetOperador());
                     i++;
                 }
                 return 0;
