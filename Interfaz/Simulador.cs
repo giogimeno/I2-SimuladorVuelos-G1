@@ -75,6 +75,7 @@ namespace Interfaz
             this.listaPlanes = listaPlanes;
             this.tiempo = listaPlanes.GetTiempo();
             this.distancia = listaPlanes.GetDistanciaSeguridad();
+            this.pasos = listaPlanes.GetPasos();  
         }
 
         private void Simulador_Load(object sender, EventArgs e)
@@ -339,16 +340,18 @@ namespace Interfaz
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog();
             saveFileDialog.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
-            saveFileDialog.Title = "Guardar planes de vuelo";
+            saveFileDialog.Title = "Guardar partida";
+            saveFileDialog.FileName = "partida-ciclo" + pasos + ".txt";
             saveFileDialog.InitialDirectory = System.IO.Path.Combine(Application.StartupPath, "ejemplos");
             saveFileDialog.RestoreDirectory = true;
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
                 string rutaArchivo = saveFileDialog.FileName;
+                listaPlanes.SetPasos(pasos);
                 int i = listaPlanes.GuardarArchivo(rutaArchivo);
                 if (i == 0)
                 {
-                    MessageBox.Show("Planes de vuelo guardados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Partida guardada en el ciclo " + pasos + ".\nPuedes cerrar el programa y reanudarla más tarde con Cargar Planes.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
                 else if (i == -1)
@@ -374,7 +377,10 @@ namespace Interfaz
                     this.tiempo = listaPlanes.GetTiempo();
                     this.distancia = listaPlanes.GetDistanciaSeguridad();
                     Simulador_Load(null, null);
-                    boton_reset_Click(null, null);
+                    pasos = listaPlanes.GetPasos();                   // 0 en unos planes normales; el ciclo guardado en una partida
+                    listaPuntos.ActualizarPosiciones(listaPlanes);    // (ya no se hace Reset: los vuelos se quedan donde estaban)
+                    panelSimulador.Refresh();
+                    ComprobarAlarma();
 
 
                     MessageBox.Show("Planes de vuelo cargados correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -455,13 +461,15 @@ namespace Interfaz
 
         private void retrocederButton_Click(object sender, EventArgs e)
         {
-            pasos--;
             int res = listaPlanes.Retroceder();
             Console.WriteLine(res);
             if (res != 0)
             {
                 MessageBox.Show("No se puede retroceder más en el tiempo.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+            }
+            else
+            {
+                pasos--;   // solo si de verdad se ha retrocedido
             }
             listaPuntos.ActualizarPosiciones(listaPlanes);
             panelSimulador.Refresh();

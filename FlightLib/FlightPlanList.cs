@@ -19,6 +19,7 @@ namespace FlightLib
 
         double tiempo = 0;
         double distanciaSeguridad = 0;
+        int pasos = 0;   // ciclos de simulación ya hechos (se guardan y se recuperan al reanudar)
 
         // ==================================== PLANES DE VUELO Y MOVIMIENTO ==================================== //
 
@@ -100,6 +101,15 @@ namespace FlightLib
         {
             return distanciaSeguridad;
         }
+        public void SetPasos(int pasos)
+        {
+            this.pasos = pasos;
+        }
+
+        public int GetPasos()
+        {
+            return pasos;
+        }
 
         public void SetTiempo(double tiempo)
         {
@@ -170,6 +180,8 @@ namespace FlightLib
             }
 
             bool hayConfiguracion = false;
+            bool esPartidaGuardada = false;      // la primera línea tiene 3 números: tiempo/distancia/ciclos
+            int nuevosPasos = 0;
             double nuevoTiempo = 0;
             double nuevaDistancia = 0;
             List<FlightPlan> nuevos = new List<FlightPlan>();
@@ -189,10 +201,20 @@ namespace FlightLib
                 if (!hayConfiguracion)
                 {
                     hayConfiguracion = true;
-                    if (trozos.Length != 2)
+                    if (trozos.Length != 2 && trozos.Length != 3)
                     {
-                        AnotarError(n, "la primera línea debe ser \"tiempo/distancia\" (por ejemplo 10/100).");
+                        AnotarError(n, "la primera línea debe ser \"tiempo/distancia\" (por ejemplo 10/100) o, en una partida guardada, \"tiempo/distancia/ciclos\".");
                         continue;
+                    }
+
+                    if (trozos.Length == 3)
+                    {
+                        esPartidaGuardada = true;
+                        int p;
+                        if (!int.TryParse(trozos[2].Trim(), out p) || p < 0)
+                        { AnotarError(n, "los ciclos de simulación (\"" + trozos[2].Trim() + "\") deben ser un entero igual o mayor que 0."); }
+                        else
+                        { nuevosPasos = p; }
                     }
 
                     double t, d;
@@ -209,9 +231,14 @@ namespace FlightLib
                 }
 
                 // Resto de líneas: un vuelo
-                if (trozos.Length != 6)
+                if (!esPartidaGuardada && trozos.Length != 6)
                 {
                     AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 6: id/x0/y0/xf/yf/velocidad.");
+                    continue;
+                }
+                if (esPartidaGuardada && trozos.Length != 8 && trozos.Length != 9)
+                {
+                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 8 o 9: id/x0/y0/xf/yf/velocidad/xActual/yActual[/operador].");
                     continue;
                 }
 
@@ -241,11 +268,28 @@ namespace FlightLib
                 if (!LeerNumero(trozos[5], out v) || v <= 0 || v > VelocidadMaxima)
                 { AnotarError(n, "la velocidad (\"" + trozos[5].Trim() + "\") debe ser un número mayor que 0 y como mucho " + VelocidadMaxima + "."); }
 
+                double xa = x0;
+                double ya = y0;
+                string operador = "";
+                if (esPartidaGuardada)
+                {
+                    xa = LeerCoordenada(trozos[6], "x actual", LimiteX, n);
+                    ya = LeerCoordenada(trozos[7], "y actual", LimiteY, n);
+                    if (trozos.Length == 9)
+                    { operador = trozos[8].Trim(); }
+                    if (operador.Length > 40)
+                    { AnotarError(n, "el nombre del operador es demasiado largo (máximo 40 caracteres)."); }
+                }
+
                 if (totalErroresCarga == erroresAntes && x0 == xf && y0 == yf)
                 { AnotarError(n, "la posición inicial y la final son la misma."); }
 
                 if (totalErroresCarga == erroresAntes)
-                { nuevos.Add(new FlightPlan(id, x0, y0, xf, yf, v)); }
+                {
+                    FlightPlan plan = new FlightPlan(id, operador, x0, y0, xf, yf, v);
+                    plan.SetActualPosition(new Position(xa, ya));   // en un fichero normal xa,ya = x0,y0
+                    nuevos.Add(plan);
+                }
             }
 
             if (!hayConfiguracion)
@@ -262,6 +306,7 @@ namespace FlightLib
             this.tiempo = nuevoTiempo;
             this.distanciaSeguridad = nuevaDistancia;
             this.lista = nuevos;
+            this.pasos = nuevosPasos;
             this.StackPosiciones.Clear();   // el historial de "retroceder" era de los vuelos anteriores
             return 0;
         }
@@ -320,36 +365,54 @@ namespace FlightLib
 
 
         /// <summary>
-        /// Guarda en el archivo especificado los datos de los planes de vuelo en la lista
+        /// Guarda en el archivo el estado completo de la simulación para poder reanudarla más tarde:
+        /// tiempo, distancia, ciclos hechos y, de cada vuelo, su posición inicial, final, velocidad,
+        /// posición actual y operador. Los ciclos se dan antes con SetPasos.
         /// </summary>
         /// <param name="filename">Nombre del archivo a escribir</param>
-        /// <returns></returns>
+        /// <returns>0 si va bien, -1 si no se ha podido escribir</returns>
         public int GuardarArchivo(string filename)
         {
+            StreamWriter file = null;
             try
             {
-                StreamWriter file = new StreamWriter(filename);
-                file.WriteLine(tiempo + "/" + distanciaSeguridad);
+                file = new StreamWriter(filename);
+                // El tercer número (ciclos) es lo que distingue una partida guardada de unos planes normales
+                file.WriteLine(Texto(tiempo) + "/" + Texto(distanciaSeguridad) + "/" + pasos);
 
                 int i = 0;
-
                 while (i < lista.Count)
                 {
-                    file.WriteLine(lista[i].GetId() + "/" + lista[i].GetActualPosition().GetX() + "/" + lista[i].GetActualPosition().GetY() +
-                                                 "/" + lista[i].GetFinalPosition().GetX() + "/" + lista[i].GetFinalPosition().GetY() +
-                                                 "/" + lista[i].GetVelocidad());
+                    FlightPlan plan = lista[i];
+                    file.WriteLine(plan.GetId().Replace('/', '-') +
+                                   "/" + Texto(plan.GetInitialPosition().GetX()) + "/" + Texto(plan.GetInitialPosition().GetY()) +
+                                   "/" + Texto(plan.GetFinalPosition().GetX()) + "/" + Texto(plan.GetFinalPosition().GetY()) +
+                                   "/" + Texto(plan.GetVelocidad()) +
+                                   "/" + Texto(plan.GetActualPosition().GetX()) + "/" + Texto(plan.GetActualPosition().GetY()) +
+                                   "/" + plan.GetOperador().Replace('/', '-'));
                     i++;
-
                 }
-
-                file.Close();
                 return 0;
             }
-
-            catch (FileNotFoundException)
+            catch (IOException)
             {
                 return -1;
             }
+            catch (UnauthorizedAccessException)
+            {
+                return -1;
+            }
+            finally
+            {
+                if (file != null)
+                { file.Close(); }   // se cierra siempre, aunque haya fallado algo
+            }
+        }
+
+        // Número con punto decimal y todos los decimales (para que al cargarlo salga exactamente el mismo)
+        private static string Texto(double numero)
+        {
+            return numero.ToString("G17", CultureInfo.InvariantCulture);
         }
 
         // ==================================== GESTOR DE CONFLICTOS ==================================== //
