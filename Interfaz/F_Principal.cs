@@ -93,7 +93,13 @@ namespace Interfaz
         {
             Datos_Planes form = new Datos_Planes();
             form.ShowDialog();
-            listaPlanes = form.DamePlanes();
+            FlightPlanList listaAux = form.DamePlanes();
+            int i = 0;
+            while (i < listaAux.GetNum())
+            {
+                listaPlanes.AddFlightPlan(listaAux.GetFlightPlan(i));
+                i++;
+            }
         }
 
         private void añadirTiempoYDistanciaToolStripMenuItem_Click(object sender, EventArgs e)
