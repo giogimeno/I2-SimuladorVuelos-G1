@@ -50,6 +50,7 @@ namespace Interfaz
 
         public Simulador()
         {
+
             InitializeComponent();
             this.DoubleBuffered = true;
             typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
@@ -86,6 +87,8 @@ namespace Interfaz
 
         private void Simulador_Load(object sender, EventArgs e)
         {
+            listaPuntos.Limpiar();
+
             int i = 0;
 
             while (i < listaPlanes.GetNum())

@@ -29,8 +29,13 @@ namespace Interfaz
             for (int i = 0; i < listaPlanes.GetNum(); i++)
             {
                 Position pos = listaPlanes.GetFlightPlan(i).GetActualPosition();
-                listaPuntos[i].SetPosition(pos);
+                listaPuntos[i].SetPosition(pos); // EXCEPCION NO CONTROLADA. 
             }
+        }
+
+        public void Limpiar()
+        {
+            listaPuntos.Clear();
         }
     }
 }

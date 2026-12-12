@@ -74,22 +74,28 @@ namespace Interfaz
 
                 if (conflictosRestantes == 0)
                 {
-                    MessageBox.Show(
-                        "Todos los conflictos han sido resueltos.\nVelocidades modificadas:" + textoCambios,
+                    DialogResult R = MessageBox.Show(
+                        "Todos los conflictos han sido resueltos.\n" +
+                        "Velocidades modificadas:" + textoCambios + "\n¿Quiere exportar un informe con los cambios?",
                         "Conflictos Resueltos",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
                     );
+                    if (R == DialogResult.Yes) // escribimos el archivo de cambios
+                    { EscribirReporteCambiosVelocidad(velocidadesAntes); }
                 }
+
                 else if (textoCambios != "")
                 {
-                    MessageBox.Show(
+                    DialogResult W = MessageBox.Show(
                         "Se han reducido los conflictos, pero siguen " + conflictosRestantes + " pareja(s) en conflicto.\n" +
-                        "Velocidades modificadas:" + textoCambios,
+                        "Velocidades modificadas:" + textoCambios + "\n¿Quiere exportar un informe con los cambios?",
                         "Resuelto parcialmente",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
                     );
+                    if (W == DialogResult.Yes) // escribimos el archivo de cambios
+                    { EscribirReporteCambiosVelocidad(velocidadesAntes); }
                 }
                 else
                 {
@@ -102,6 +108,78 @@ namespace Interfaz
                     );
                 }
             }
+        }
+        public void EscribirReporteCambiosVelocidad(List<double> velocidadesAntes)
+        {
+            try
+            {
+                StringBuilder informe = new StringBuilder();
+                int z = 0;
+                Gestion db = new Gestion();
+                db.Iniciar();
+
+                informe.AppendLine("Enaire, Ctra. B-210, km. 2,6, 08850, Barcelona");
+                informe.AppendLine("BARCELONA ACC ENR");
+
+                informe.AppendLine("========================================");
+                informe.AppendLine("     INFORME DE CAMBIOS DE VELOCIDAD    ");
+                informe.AppendLine("========================================");
+                informe.AppendLine("Fecha: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
+                informe.AppendLine();
+                informe.AppendLine("Vuelos modificados durante la resolución de conflictos:");
+                informe.AppendLine();
+
+                while (z < listaPlanes.GetNum())
+                {
+                    FlightPlan plan = listaPlanes.GetFlightPlan(z);
+
+                    if (plan.GetVelocidad() != velocidadesAntes[z])
+                    {
+                        Compañia compania = db.DameCompania(plan.GetOperador());
+
+                        string telefono = compania == null
+                            ? "No disponible"
+                            : compania.GetTelefono();
+
+                        string email = compania == null
+                            ? "No disponible"
+                            : compania.GetEmail();
+
+                        informe.AppendLine("========================================");
+                        informe.AppendLine("ID:       " + plan.GetId());
+                        informe.AppendLine("Operador: " + plan.GetOperador());
+                        informe.AppendLine("Teléfono: " + telefono);
+                        informe.AppendLine("Email:    " + email);
+                        informe.AppendLine(
+                            "Velocidad anterior: " + velocidadesAntes[z]
+                            + " | Velocidad nueva: " + plan.GetVelocidad());
+                        informe.AppendLine("========================================");
+                        informe.AppendLine();
+                    }
+
+                    z++;
+                }
+
+                using (SaveFileDialog dialogo = new SaveFileDialog()) // Guardamos el Informe generado
+                {
+                    dialogo.Filter = "Archivo de texto (*.txt)|*.txt";
+                    dialogo.FileName = "InformeCambiosVelocidad.txt";
+
+                    if (dialogo.ShowDialog() == DialogResult.OK)
+                    {
+                        System.IO.File.WriteAllText(dialogo.FileName, informe.ToString());
+                        MessageBox.Show(
+                        "Informe exportado correctamente.",
+                        "Informe de cambios exportado",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    }
+                }
+                db.Cerrar();
+            }
+
+            catch
+            { MessageBox.Show("No se ha podido generar el informe de cambios."); }
         }
     }
 }
