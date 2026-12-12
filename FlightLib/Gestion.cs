@@ -20,6 +20,12 @@ namespace FlightLib
             string dataSource = "Data Source=registroProyecto";
             conexion = new SQLiteConnection(dataSource);
             conexion.Open();
+
+            // Para crear la tabla de compañías de vuelo si no existe
+
+            string sql = "CREATE TABLE IF NOT EXISTS companias (nombre TEXT PRIMARY KEY, telefono TEXT, email TEXT)";
+            SQLiteCommand command = new SQLiteCommand(sql, conexion);
+            command.ExecuteNonQuery();
         }
 
         /// <summary>
@@ -119,6 +125,111 @@ namespace FlightLib
                 }
             }
 
+        }
+
+        // Ahora vienen los métodos de la clase de Compáñía
+
+        public int BuscarCompania(string nombre)
+        {
+            DataTable dt = new DataTable();
+            string sql = "SELECT * FROM companias WHERE nombre = '" + nombre + "'";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, conexion);
+            adp.Fill(dt);
+
+            if (dt.Rows.Count == 1)
+            {
+                return 1;  // La compañía ya existe
+            }
+            else
+            {
+                return 0;  // No existe esa compañía
+            }
+        }
+
+        public int AddCompañia(string nombre, string telefono, string email)
+        {
+            int resultado = BuscarCompania(nombre);
+            if (resultado == 1)
+            {
+                return -1;  // No se añade la compañía porque ya existe
+            }
+            else
+            {
+                string sql = "INSERT INTO companias VALUES ('" + nombre + "', '" + telefono + "', '" + email + "')";
+                SQLiteCommand command = new SQLiteCommand(sql, conexion);
+                int res = command.ExecuteNonQuery();
+
+                if (res == 1)
+                {
+                    return 0;  // Compañía añadida correctamente
+                }
+
+                else
+                {
+                    return -2;  // Error al añadir la compañía
+                }
+            }
+        }
+
+        public int BorrarCompañia(string nombre)
+        {
+            string sql = "DELETE FROM companias WHERE nombre = '" + nombre + "'";
+            SQLiteCommand command = new SQLiteCommand(sql, conexion);
+            int res = command.ExecuteNonQuery();
+
+            if (res == 1)
+            {
+                return 0;   // Borrada correctamente
+            }
+            else
+            {
+                return -1;  // No se ha borrado porque no exstía esa compañía
+            }
+
+        }
+
+        // Método para obtener introducir todas las compañías en una lista
+
+        public List<Compañia> GetCompañias()
+        {
+            List<Compañia> lista = new List<Compañia>();
+
+            DataTable dt = new DataTable();
+            string sql = "SELECT * FROM companias";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, conexion);
+            adp.Fill(dt);
+
+            int i = 0;
+            while (i < dt.Rows.Count)
+            {
+                string nombre = Convert.ToString(dt.Rows[i]["nombre"]);
+                string tel = Convert.ToString(dt.Rows[i]["telefono"]);
+                string mail = Convert.ToString(dt.Rows[i]["email"]);
+                lista.Add(new Compañia(nombre, tel, mail));
+                i++;
+            }
+
+            return lista;
+        }
+
+        // te devueleve los datos de la compañía introducida
+        public Compañia DameCompania(string nombre)
+        {
+            DataTable dt = new DataTable();
+            string sql = "SELECT * FROM companias WHERE nombre = '" + nombre + "'";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, conexion);
+            adp.Fill(dt);
+
+            if (dt.Rows.Count == 1)
+            {
+                string tel = Convert.ToString(dt.Rows[0]["telefono"]);
+                string mail = Convert.ToString(dt.Rows[0]["email"]);
+                return new Compañia(nombre, tel, mail);
+            }
+            else
+            {
+                return null;  // No existe esa compañía
+            }
         }
     }
     

@@ -22,10 +22,24 @@ namespace Interfaz
             oscuro.AplicarTemaOscuro(this);
         }
 
+        // en el caso de que en el log in principal no exista el usuario, el registro se abre y rellena autoáticamente los datos
+        public void RellenarDatos(string usuario, string contraseña)
+        {
+            usuarioBox.Text = usuario;
+            contraseñaBox.Text = contraseña;
+        }
+
         private void registrarseBtn_Click(object sender, EventArgs e)
         {
+
             string username = usuarioBox.Text;
             string password = contraseñaBox.Text;
+
+            if (username == "" || password == "")
+            {
+                MessageBox.Show("Introduzca un nombre de usuario y una contraseña");
+                return;
+            }
 
             int resultado1 = mi_base.EncontrarCuenta(username, password);
             int resultado2 = mi_base.EncontrarUsername(username);

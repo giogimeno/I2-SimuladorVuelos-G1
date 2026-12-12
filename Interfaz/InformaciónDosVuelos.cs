@@ -55,6 +55,12 @@ namespace Interfaz
 
             this.listaPlanes = planes;
 
+            vuelostabla.Columns.Add("telefonoCompania", "Teléfono compañía");
+            vuelostabla.Columns.Add("emailCompania", "Email compañía");
+
+            Gestion mi_base = new Gestion();
+            mi_base.Iniciar();
+
             int i = 0;
 
             while (i < planes.GetNum())
@@ -68,12 +74,24 @@ namespace Interfaz
                 vuelostabla.Rows[i].Cells[4].Value = planes.GetFlightPlan(i).GetFinalPosition().GetX();
                 vuelostabla.Rows[i].Cells[5].Value = planes.GetFlightPlan(i).GetFinalPosition().GetY();
                 vuelostabla.Rows[i].Cells[6].Value = planes.GetFlightPlan(i).GetVelocidad();
+                Compañia compania = mi_base.DameCompania(planes.GetFlightPlan(i).GetOperador());
+                if (compania != null)
+                {
+                    vuelostabla.Rows[i].Cells[7].Value = compania.GetTelefono();
+                    vuelostabla.Rows[i].Cells[8].Value = compania.GetEmail();
+                }
+                else
+                {
+                    vuelostabla.Rows[i].Cells[7].Value = "No disponible";
+                    vuelostabla.Rows[i].Cells[8].Value = "No disponible";
+                }
                 vuelostabla.ReadOnly = true;
                 vuelostabla.AllowUserToAddRows = false;
                 vuelostabla.AllowUserToDeleteRows = false;
 
                 i = i + 1;
             }
+            mi_base.Cerrar();
             foreach (DataGridViewColumn columna in vuelostabla.Columns)
             { columna.SortMode = DataGridViewColumnSortMode.NotSortable; }
             TemaOscuro oscuro = new TemaOscuro();

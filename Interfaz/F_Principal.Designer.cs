@@ -35,6 +35,7 @@
             this.añadirTiempoYDistanciaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.iniciarSimulaciónToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.gestionarCompañíasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -57,7 +58,8 @@
             this.opcionesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.añadirDatosToolStripMenuItem,
             this.añadirTiempoYDistanciaToolStripMenuItem,
-            this.iniciarSimulaciónToolStripMenuItem});
+            this.iniciarSimulaciónToolStripMenuItem,
+            this.gestionarCompañíasToolStripMenuItem});
             this.opcionesToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.opcionesToolStripMenuItem.Name = "opcionesToolStripMenuItem";
             this.opcionesToolStripMenuItem.Size = new System.Drawing.Size(107, 29);
@@ -90,6 +92,13 @@
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
             // 
+            // gestionarCompañíasToolStripMenuItem
+            // 
+            this.gestionarCompañíasToolStripMenuItem.Name = "gestionarCompañíasToolStripMenuItem";
+            this.gestionarCompañíasToolStripMenuItem.Size = new System.Drawing.Size(373, 34);
+            this.gestionarCompañíasToolStripMenuItem.Text = "Gestionar Compañías";
+            this.gestionarCompañíasToolStripMenuItem.Click += new System.EventHandler(this.gestionarCompañíasToolStripMenuItem_Click);
+            // 
             // Form_Principal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -116,6 +125,7 @@
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripMenuItem añadirTiempoYDistanciaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem iniciarSimulaciónToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem gestionarCompañíasToolStripMenuItem;
     }
 }
 
