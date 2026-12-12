@@ -94,11 +94,21 @@ namespace Interfaz
             Datos_Planes form = new Datos_Planes();
             form.ShowDialog();
             FlightPlanList listaAux = form.DamePlanes();
-            int i = 0;
-            while (i < listaAux.GetNum())
+            if (listaAux.GetTiempo() > 0)
             {
-                listaPlanes.AddFlightPlan(listaAux.GetFlightPlan(i));
-                i++;
+                // Se ha cargado un fichero: trae sus planes, el tiempo, la distancia y los ciclos hechos.
+                // Sustituye a lo que hubiera para poder reanudar exactamente donde se guardó.
+                listaPlanes = listaAux;
+            }
+            else
+            {
+                // Se han añadido planes a mano: se suman a los que ya había
+                int i = 0;
+                while (i < listaAux.GetNum())
+                {
+                    listaPlanes.AddFlightPlan(listaAux.GetFlightPlan(i));
+                    i++;
+                }
             }
         }
 

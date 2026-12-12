@@ -232,16 +232,9 @@ namespace FlightLib
 
                 // Resto de líneas: un vuelo
 
-                Console.WriteLine("Línea: " + linea);
-                Console.WriteLine("Campos: " + trozos.Length);
-                if (trozos.Length != 7)
+                if (!esPartidaGuardada && trozos.Length != 6 && trozos.Length != 7)
                 {
-                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 7: id/x0/y0/xf/yf/velocidad/operador.");
-                    continue;
-                }
-                if (esPartidaGuardada && trozos.Length != 8 && trozos.Length != 9)
-                {
-                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 8 o 9: id/x0/y0/xf/yf/velocidad/xActual/yActual[/operador].");
+                    AnotarError(n, "tiene " + trozos.Length + " campos y debe tener 6 o 7: id/x0/y0/xf/yf/velocidad[/operador].");
                     continue;
                 }
 
@@ -280,16 +273,22 @@ namespace FlightLib
                     ya = LeerCoordenada(trozos[7], "y actual", LimiteY, n);
                     if (trozos.Length == 9)
                     { operador = trozos[8].Trim(); }
-                    if (operador.Length > 40)
-                    { AnotarError(n, "el nombre del operador es demasiado largo (máximo 40 caracteres)."); }
                 }
+                else if (trozos.Length == 7)
+                { operador = trozos[6].Trim(); }   // fichero normal: el operador es opcional
+
+                if (operador.Length > 40)
+                { AnotarError(n, "el nombre del operador es demasiado largo (máximo 40 caracteres)."); }
 
                 if (totalErroresCarga == erroresAntes && x0 == xf && y0 == yf)
                 { AnotarError(n, "la posición inicial y la final son la misma."); }
 
                 if (totalErroresCarga == erroresAntes)
-                {   string compania = trozos[6].Trim();
-                    nuevos.Add(new FlightPlan(id, compania, x0, y0, xf, yf, v)); }
+                {
+                    FlightPlan plan = new FlightPlan(id, operador, x0, y0, xf, yf, v);
+                    plan.SetActualPosition(new Position(xa, ya));   // en un fichero normal xa,ya = x0,y0
+                    nuevos.Add(plan);
+                }
             }
 
             if (!hayConfiguracion)
@@ -383,10 +382,16 @@ namespace FlightLib
                 int i = 0;
                 while (i < lista.Count)
                 {
-                    file.WriteLine(lista[i].GetId() + "/" + lista[i].GetActualPosition().GetX() + "/" + lista[i].GetActualPosition().GetY() +
-                                                 "/" + lista[i].GetFinalPosition().GetX() + "/" + lista[i].GetFinalPosition().GetY() +
-                                                 "/" + lista[i].GetVelocidad() + 
-                                                 "/" + lista[i].GetOperador());
+                    FlightPlan plan = lista[i];
+                    file.WriteLine(plan.GetId().Replace('/', '-') +
+                                   "/" + Texto(plan.GetInitialPosition().GetX()) + 
+                                   "/" + Texto(plan.GetInitialPosition().GetY()) +
+                                   "/" + Texto(plan.GetFinalPosition().GetX()) + 
+                                   "/" + Texto(plan.GetFinalPosition().GetY()) +
+                                   "/" + Texto(plan.GetVelocidad()) +
+                                   "/" + Texto(plan.GetActualPosition().GetX()) + 
+                                   "/" + Texto(plan.GetActualPosition().GetY()) +
+                                   "/" + plan.GetOperador().Replace('/', '-'));
                     i++;
                 }
                 return 0;

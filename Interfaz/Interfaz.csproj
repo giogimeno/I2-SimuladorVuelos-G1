@@ -203,10 +203,7 @@
     <Content Include="ejemplos\04-un-solo-vuelo.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="ejemplos\05-sin-tiempo-ni-distancia.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="ejemplos\06-varios-conflictos.txt">
+    <Content Include="ejemplos\05-varios-conflictos.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
