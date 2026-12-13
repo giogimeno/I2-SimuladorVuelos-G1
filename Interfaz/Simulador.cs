@@ -63,7 +63,11 @@ namespace Interfaz
             typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
             panelSimulador.MouseClick += new MouseEventHandler(panelSimulador_MouseClick);
 
-            
+            ToolStripMenuItem opcionVuelos = new ToolStripMenuItem("Vuelos activos");
+            opcionVuelos.Click += new EventHandler(vuelosActivosToolStripMenuItem_Click);
+            archivoToolStripMenuItem.DropDownItems.Add(opcionVuelos);
+
+
             // Menú de zonas especiales
             ToolStripMenuItem opcionZonas = new ToolStripMenuItem("Zonas Especiales");
 
