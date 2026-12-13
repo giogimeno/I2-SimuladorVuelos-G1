@@ -69,17 +69,15 @@ namespace Interfaz
             ToolStripMenuItem opcionAñadir = new ToolStripMenuItem("Añadir");
 
             ToolStripMenuItem opcionRestringida = new ToolStripMenuItem("Restringida");
-            ToolStripMenuItem opcionMeteorologica = new ToolStripMenuItem("Meteorológica");
+          
             ToolStripMenuItem opcionPeligrosa = new ToolStripMenuItem("Peligrosa");
             ToolStripMenuItem opcionSinCobertura = new ToolStripMenuItem("Sin cobertura radar");
 
             opcionRestringida.Click += new EventHandler(tipoZona_Click);
-            opcionMeteorologica.Click += new EventHandler(tipoZona_Click);
             opcionPeligrosa.Click += new EventHandler(tipoZona_Click);
             opcionSinCobertura.Click += new EventHandler(tipoZona_Click);
 
             opcionAñadir.DropDownItems.Add(opcionRestringida);
-            opcionAñadir.DropDownItems.Add(opcionMeteorologica);
             opcionAñadir.DropDownItems.Add(opcionPeligrosa);
             opcionAñadir.DropDownItems.Add(opcionSinCobertura);
 
@@ -745,10 +743,7 @@ namespace Interfaz
             {
                 color = Color.Red;
             }
-            else if (zona.GetTipo() == "Meteorológica")
-            {
-                color = Color.DeepSkyBlue;
-            }
+
             else if (zona.GetTipo() == "Peligrosa")
             {
                 color = Color.Orange;
