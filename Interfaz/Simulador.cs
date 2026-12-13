@@ -1,4 +1,5 @@
 ﻿using FlightLib;
+using FlightLib.FlightLib;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,11 +7,11 @@ using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Reflection;
 using System.Security.AccessControl;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
-using System.Reflection;
 using System.Windows.Forms;
 
 namespace Interfaz
@@ -20,9 +21,13 @@ namespace Interfaz
         FlightPlanList listaPlanes = new FlightPlanList();
         DotList listaPuntos = new DotList();
 
-        
+        List<ZonaEspecial> listaZonas = new List<ZonaEspecial>();
+        ZonaEspecial zonaEnCreacion = null;
+        bool eliminandoZona = false;
+
 
         Label labelAlarma = new Label();
+        Label labelAlarmaZona = new Label();
         double tiempo;
         double distancia;
         int moverParar = 0;
@@ -56,10 +61,37 @@ namespace Interfaz
             typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
             panelSimulador.MouseClick += new MouseEventHandler(panelSimulador_MouseClick);
 
-            // Opción nueva en el menú: abre la lista de vuelos activos
-            ToolStripMenuItem opcionVuelos = new ToolStripMenuItem("Vuelos activos");
-            opcionVuelos.Click += new EventHandler(vuelosActivosToolStripMenuItem_Click);
-            archivoToolStripMenuItem.DropDownItems.Add(opcionVuelos);
+            
+            // Menú de zonas especiales
+            ToolStripMenuItem opcionZonas = new ToolStripMenuItem("Zonas Especiales");
+
+            // Submenú Añadir
+            ToolStripMenuItem opcionAñadir = new ToolStripMenuItem("Añadir");
+
+            ToolStripMenuItem opcionRestringida = new ToolStripMenuItem("Restringida");
+            ToolStripMenuItem opcionMeteorologica = new ToolStripMenuItem("Meteorológica");
+            ToolStripMenuItem opcionPeligrosa = new ToolStripMenuItem("Peligrosa");
+            ToolStripMenuItem opcionSinCobertura = new ToolStripMenuItem("Sin cobertura radar");
+
+            opcionRestringida.Click += new EventHandler(tipoZona_Click);
+            opcionMeteorologica.Click += new EventHandler(tipoZona_Click);
+            opcionPeligrosa.Click += new EventHandler(tipoZona_Click);
+            opcionSinCobertura.Click += new EventHandler(tipoZona_Click);
+
+            opcionAñadir.DropDownItems.Add(opcionRestringida);
+            opcionAñadir.DropDownItems.Add(opcionMeteorologica);
+            opcionAñadir.DropDownItems.Add(opcionPeligrosa);
+            opcionAñadir.DropDownItems.Add(opcionSinCobertura);
+
+            // Submenú Eliminar
+            ToolStripMenuItem opcionEliminar = new ToolStripMenuItem("Eliminar");
+            opcionEliminar.Click += new EventHandler(eliminarZona_Click);
+
+            // Añadir al menú principal
+            opcionZonas.DropDownItems.Add(opcionAñadir);
+            opcionZonas.DropDownItems.Add(opcionEliminar);
+
+            archivoToolStripMenuItem.DropDownItems.Add(opcionZonas);
 
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
@@ -68,13 +100,24 @@ namespace Interfaz
             boton_reset.ForeColor = Color.Black;
 
             labelAlarma.AutoSize = true;
-            labelAlarma.BackColor = Color.Red;
+            labelAlarma.BackColor = Color.DarkRed;
             labelAlarma.ForeColor = Color.White;
-            labelAlarma.Font = new Font("Arial", 16, FontStyle.Bold);
-            labelAlarma.Padding = new Padding(8);
-            labelAlarma.Location = new Point(250, 10);
+            labelAlarma.Font = new Font("Arial", 10, FontStyle.Bold);
+            labelAlarma.Padding = new Padding(5);
+            labelAlarma.Location = new Point(10, 10);
             labelAlarma.Visible = false;
             panelSimulador.Controls.Add(labelAlarma);
+
+            // Alerta de zonas especiales
+            labelAlarmaZona.AutoSize = true;
+            labelAlarmaZona.MaximumSize = new Size(panelSimulador.Width - 20, 0);
+            labelAlarmaZona.BackColor = Color.DarkOrange;
+            labelAlarmaZona.ForeColor = Color.Black;
+            labelAlarmaZona.Font = new Font("Arial", 10, FontStyle.Bold);
+            labelAlarmaZona.Padding = new Padding(5);
+            labelAlarmaZona.Location = new Point(10, 42);
+            labelAlarmaZona.Visible = false;
+            panelSimulador.Controls.Add(labelAlarmaZona);
         }
 
         public void DarPlanes(FlightPlanList listaPlanes)
@@ -130,6 +173,91 @@ namespace Interfaz
         private void panelSimulador_MouseClick(object sender, MouseEventArgs e)
         // Si se hace clic encima de un avión, enseña su información
         {
+            // Si se esta eliminando zona especial
+            if (eliminandoZona)
+            {
+                if (e.Button == MouseButtons.Right)
+                {
+                    eliminandoZona = false;
+                    return;
+                }
+
+                if (e.Button == MouseButtons.Left)
+                {
+                    int indiceZona = listaZonas.Count - 1;
+                    bool encontrada = false;
+
+                    while (indiceZona >= 0 && !encontrada)
+                    {
+                        ZonaEspecial zona = listaZonas[indiceZona];
+
+                        if (zona.ContienePunto(new Position(e.X, e.Y)))
+                        {
+                            DialogResult resultado = MessageBox.Show(
+                                "¿Quieres eliminar " + zona.GetNombre() + "?",
+                                "Eliminar zona especial",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Warning
+                            );
+
+                            if (resultado == DialogResult.Yes)
+                            {
+                                listaZonas.RemoveAt(indiceZona);
+                                ComprobarAlarma();
+                                panelSimulador.Refresh();
+
+                                MessageBox.Show("Zona eliminada correctamente.");
+                            }
+
+                            encontrada = true;
+                        }
+
+                        indiceZona--;
+                    }
+
+                    if (!encontrada)
+                    {
+                        MessageBox.Show("No has seleccionado ninguna zona.");
+                    }
+
+                    eliminandoZona = false;
+                }
+
+                return;
+            }
+
+            // Si estamos creando una zona especial
+            if (zonaEnCreacion != null)
+            {
+                if (e.Button == MouseButtons.Left)
+                {
+                    // Añadir un punto a la zona
+                    zonaEnCreacion.AñadirPunto(new Position(e.X, e.Y));
+
+                    panelSimulador.Refresh();
+                }
+                else if (e.Button == MouseButtons.Right)
+                {
+                    if (zonaEnCreacion.GetPuntos().Count >= 3)
+                    {
+                        // Guardar la zona definitiva
+                        listaZonas.Add(zonaEnCreacion);
+
+                        zonaEnCreacion = null;
+
+                        panelSimulador.Refresh();
+
+                        MessageBox.Show("Zona especial creada correctamente.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("La zona necesita al menos 3 puntos.");
+                    }
+                }
+
+                return;
+            }
+
             int i = 0;
             bool encontrado = false;
             if (ventanaVuelos != null && !ventanaVuelos.IsDisposed)
@@ -213,6 +341,22 @@ namespace Interfaz
             SizeF medida1 = g.MeasureString(info, fuenteEtiqueta);
             g.FillRectangle(brushFondoTexto, 10, alto - medida1.Height - 16, medida1.Width + 10, medida1.Height + 6);
             g.DrawString(info, fuenteEtiqueta, brushTexto, 15, alto - medida.Height - 13);
+
+            // DIBUJAR ZONES ESPECIALES
+            int z = 0;
+
+            while (z < listaZonas.Count)
+            {
+                DibujarZona(g, listaZonas[z], true);
+                z++;
+            }
+
+            // DIBUJAR LA ZONA QUE ESTA CREANDOSE (si la hay)
+            if (zonaEnCreacion != null)
+            {
+                DibujarZona(g, zonaEnCreacion, false);
+            }
+
 
             // PARA CADA VUELO 
             Pen PenLinea = new Pen(Color.Red, 0.5F);
@@ -358,6 +502,55 @@ namespace Interfaz
                 labelAlarma.Visible = false;
 
             }
+
+            // COMPROBAR ENTRADA EN ZONAS ESPECIALES
+            string avisosZonas = "";
+
+            int iZona = 0;
+
+            while (iZona < listaPlanes.GetNum())
+            {
+                FlightPlan plan = listaPlanes.GetFlightPlan(iZona);
+
+                int jZona = 0;
+
+                while (jZona < listaZonas.Count)
+                {
+                    ZonaEspecial zona = listaZonas[jZona];
+
+                    if (zona.GetActiva() && zona.ContienePunto(plan.GetActualPosition()))
+                    {
+                        avisosZonas = avisosZonas + "\n   " +
+                            plan.GetId() + " dentro de " +
+                            zona.GetNombre() + " (" + zona.GetTipo() + ")";
+                    }
+
+                    jZona++;
+                }
+
+                iZona++;
+            }
+
+            // MOSTRAR O OCULTAR ALERTA
+            if (avisosZonas != "")
+            {
+                labelAlarmaZona.Text = "¡¡ ALERTA !! ZONA:" + avisosZonas;
+                labelAlarmaZona.Visible = true;
+            }
+            else
+            {
+                labelAlarmaZona.Visible = false;
+            }
+
+            // POSICIÓN DE LA ALERTA DE ZONA
+            if (labelAlarma.Visible)
+            {
+                labelAlarmaZona.Location = new Point(10, labelAlarma.Bottom + 5);
+            }
+            else
+            {
+                labelAlarmaZona.Location = new Point(10, 10);
+            }
         }
 
         private void guardarPlanesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -497,6 +690,7 @@ namespace Interfaz
                 pasos--;   // solo si de verdad se ha retrocedido
             }
             listaPuntos.ActualizarPosiciones(listaPlanes);
+            ComprobarAlarma();
             panelSimulador.Refresh();
             ActualizarVuelosActivos();
 
@@ -522,6 +716,106 @@ namespace Interfaz
         {
             if (ventanaVuelos != null && !ventanaVuelos.IsDisposed)
             { ventanaVuelos.Actualizar(); }
+        }
+
+        private void tipoZona_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem opcion = (ToolStripMenuItem)sender;
+
+            string tipo = opcion.Text;
+
+            zonaEnCreacion = new ZonaEspecial("Zona " + (listaZonas.Count + 1), tipo);
+
+            MessageBox.Show("Creando zona " + tipo + ". Haz clic en el radar para definir al menos 3 puntos. Pulsa el botón derecho para terminar.");
+        }
+
+        private void DibujarZona(Graphics g, ZonaEspecial zona, bool terminada)
+        {
+            List<Position> puntos = zona.GetPuntos();
+
+            if (puntos.Count == 0)
+            {
+                return;
+            }
+
+            // Color segons el tipus de zona
+            Color color = Color.Red;
+
+            if (zona.GetTipo() == "Restringida")
+            {
+                color = Color.Red;
+            }
+            else if (zona.GetTipo() == "Meteorológica")
+            {
+                color = Color.DeepSkyBlue;
+            }
+            else if (zona.GetTipo() == "Peligrosa")
+            {
+                color = Color.Orange;
+            }
+            else if (zona.GetTipo() == "Sin cobertura radar")
+            {
+                color = Color.Gray;
+            }
+
+            Point[] vertices = new Point[puntos.Count];
+
+            int i = 0;
+
+            while (i < puntos.Count)
+            {
+                vertices[i] = new Point(
+                    Convert.ToInt32(puntos[i].GetX()),
+                    Convert.ToInt32(puntos[i].GetY())
+                );
+
+                i++;
+            }
+
+            SolidBrush relleno = new SolidBrush(Color.FromArgb(65, color));
+            Pen contorno = new Pen(color, 2);
+
+            // Si la zona està acabada, dibuixem el polígon tancat
+            if (terminada && puntos.Count >= 3)
+            {
+                g.FillPolygon(relleno, vertices);
+                g.DrawPolygon(contorno, vertices);
+            }
+            else
+            {
+                // Si encara s'està creant, dibuixem els segments
+                if (puntos.Count >= 2)
+                {
+                    g.DrawLines(contorno, vertices);
+                }
+            }
+
+            // Dibuixar els vèrtexs
+            i = 0;
+
+            while (i < vertices.Length)
+            {
+                g.FillEllipse(relleno, vertices[i].X - 4, vertices[i].Y - 4, 8, 8);
+                g.DrawEllipse(contorno, vertices[i].X - 4, vertices[i].Y - 4, 8, 8);
+
+                i++;
+            }
+
+            relleno.Dispose();
+            contorno.Dispose();
+        }
+
+        private void eliminarZona_Click(object sender, EventArgs e)
+        {
+            if (listaZonas.Count == 0)
+            {
+                MessageBox.Show("No hay zonas especiales creadas.");
+                return;
+            }
+
+            eliminandoZona = true;
+
+            MessageBox.Show("Haz clic dentro de la zona que quieres eliminar. Pulsa el botón derecho para cancelar.");
         }
     }
 }
