@@ -18,6 +18,7 @@ namespace Interfaz
         public MostrarDistancia(int numPlan, FlightPlanList listaPlanes)
         {
             InitializeComponent();
+            this.Text = "Distancia a aeronaves vecinas";
 
             this.numPlan = numPlan;
             this.listaPlanes = listaPlanes;
@@ -70,6 +71,11 @@ namespace Interfaz
                 this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
                 this.StartPosition = FormStartPosition.CenterScreen;
             }
+        }
+
+        private void tituloLabel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

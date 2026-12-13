@@ -39,9 +39,10 @@
             this.tituloLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tituloLabel.Location = new System.Drawing.Point(12, 19);
             this.tituloLabel.Name = "tituloLabel";
-            this.tituloLabel.Size = new System.Drawing.Size(245, 18);
+            this.tituloLabel.Size = new System.Drawing.Size(266, 18);
             this.tituloLabel.TabIndex = 0;
-            this.tituloLabel.Text = "Distancia entre los dos aviones";
+            this.tituloLabel.Text = "Distancia entre aeronaves vecinas";
+            this.tituloLabel.Click += new System.EventHandler(this.tituloLabel_Click);
             // 
             // distanciaGrid
             // 
@@ -50,7 +51,7 @@
             this.distanciaGrid.Name = "distanciaGrid";
             this.distanciaGrid.RowHeadersWidth = 51;
             this.distanciaGrid.RowTemplate.Height = 24;
-            this.distanciaGrid.Size = new System.Drawing.Size(245, 193);
+            this.distanciaGrid.Size = new System.Drawing.Size(266, 193);
             this.distanciaGrid.TabIndex = 1;
             // 
             // MostrarDistancia
@@ -58,7 +59,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(614, 337);
+            this.ClientSize = new System.Drawing.Size(507, 337);
             this.Controls.Add(this.distanciaGrid);
             this.Controls.Add(this.tituloLabel);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);

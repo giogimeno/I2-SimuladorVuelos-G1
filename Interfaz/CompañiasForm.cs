@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Interfaz
 {
@@ -20,6 +21,7 @@ namespace Interfaz
             mi_base.Iniciar();
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
+            this.Text = "Gestor de Operadores";
 
             tabla.Columns.Add("nombre", "Compañía");
             tabla.Columns.Add("telefono", "Teléfono");
@@ -32,6 +34,14 @@ namespace Interfaz
             tabla.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             MostrarCompanias();
+
+            toolTip1.SetToolTip(nombreBox,
+    "Introduce el nombre de la compañía.");
+            toolTip1.SetToolTip(telefonoBox,
+    "Introduce el teléfono de la compañía.");
+            toolTip1.SetToolTip(emailBox,
+    "Introduce el email de la compañía.");
+
         }
 
         /// <summary>
@@ -118,6 +128,11 @@ namespace Interfaz
         private void cerrarBtn_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void CompañiasForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -42,6 +42,8 @@
             this.prediccionColisionesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cambiarVelocidadToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.retrocederButton = new System.Windows.Forms.Button();
+            this.AyudaF1 = new System.Windows.Forms.HelpProvider();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.panelSimulador)).BeginInit();
             this.menuStrip2.SuspendLayout();
             this.SuspendLayout();
@@ -208,5 +210,7 @@
         private System.Windows.Forms.ToolStripMenuItem mostrarInformacionVuelosToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem prediccionColisionesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cambiarVelocidadToolStripMenuItem;
+        private System.Windows.Forms.HelpProvider AyudaF1;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

@@ -152,5 +152,11 @@ namespace Interfaz
             CompañiasForm form = new CompañiasForm();
             form.ShowDialog();
         }
+
+        private void consultarMETARToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            METEO form = new METEO();
+            form.ShowDialog();
+        }
     }
 }

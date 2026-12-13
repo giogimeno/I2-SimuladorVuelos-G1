@@ -17,6 +17,7 @@ namespace Interfaz
         public RegistroForm()
         {
             InitializeComponent();
+            this.Text = "Registro de usuario";
             mi_base.Iniciar();
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
@@ -81,6 +82,11 @@ namespace Interfaz
         {
             mi_base.Cerrar();
             this.Close();
+        }
+
+        private void RegistroForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

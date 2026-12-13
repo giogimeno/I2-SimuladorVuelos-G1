@@ -21,6 +21,8 @@ namespace Interfaz
 
             this.planvuelo = planvuelo;
 
+            this.Text = "Información de la aeronave";
+
             //Ahora rellenamos la tabla con la info del flightplan que ha recibido nuestra función
 
             tablainfo.Rows.Add("Identificador", planvuelo.GetId());
@@ -92,6 +94,11 @@ namespace Interfaz
             tablainfo.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
 
             
+        }
+
+        private void InformacionAvion_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

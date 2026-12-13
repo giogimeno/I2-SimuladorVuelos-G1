@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Interfaz
 {
@@ -21,6 +22,10 @@ namespace Interfaz
             oscuro.AplicarTemaOscuro(this);
             velocidadTextBox.Text = vel.ToString();
             newVelocidad = vel;
+            this.Text = "Cambio de velocidad de la aeronave";
+
+            toolTip1.SetToolTip(velocidadTextBox,
+    "Introduce la nueva velocidad de la aeronave.");
         }
 
         private void button1_Click_1(object sender, EventArgs e)

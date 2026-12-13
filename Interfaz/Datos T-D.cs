@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Interfaz
 {
@@ -20,6 +21,12 @@ namespace Interfaz
             InitializeComponent();
             TemaOscuro oscuro = new TemaOscuro();
             oscuro.AplicarTemaOscuro(this);
+            this.Text = "Datos de Tiempo y Distancia";
+
+            toolTip1.SetToolTip(tiempoCiclo,
+    "Introduce el tiempo de ciclo de las aeronaves.");
+            toolTip1.SetToolTip(distanciaSeguridad,
+    "Introduce la distancia de seguridad de las aeronaves.");
         }
 
         private void button1_Click(object sender, EventArgs e)

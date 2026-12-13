@@ -34,21 +34,23 @@
             this.añadirDatosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.añadirTiempoYDistanciaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.iniciarSimulaciónToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.gestionarCompañíasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.meteorologíaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.consultarMETARToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
             // 
-            this.menuStrip1.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.opcionesToolStripMenuItem});
+            this.opcionesToolStripMenuItem,
+            this.meteorologíaToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(1274, 33);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(6, 2, 0, 2);
+            this.menuStrip1.Size = new System.Drawing.Size(1132, 28);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -62,29 +64,36 @@
             this.gestionarCompañíasToolStripMenuItem});
             this.opcionesToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.opcionesToolStripMenuItem.Name = "opcionesToolStripMenuItem";
-            this.opcionesToolStripMenuItem.Size = new System.Drawing.Size(107, 29);
+            this.opcionesToolStripMenuItem.Size = new System.Drawing.Size(87, 24);
             this.opcionesToolStripMenuItem.Text = "Opciones";
             // 
             // añadirDatosToolStripMenuItem
             // 
             this.añadirDatosToolStripMenuItem.Name = "añadirDatosToolStripMenuItem";
-            this.añadirDatosToolStripMenuItem.Size = new System.Drawing.Size(373, 34);
+            this.añadirDatosToolStripMenuItem.Size = new System.Drawing.Size(305, 26);
             this.añadirDatosToolStripMenuItem.Text = "Añadir Datos_Planes de Planes";
             this.añadirDatosToolStripMenuItem.Click += new System.EventHandler(this.añadirDatosToolStripMenuItem_Click);
             // 
             // añadirTiempoYDistanciaToolStripMenuItem
             // 
             this.añadirTiempoYDistanciaToolStripMenuItem.Name = "añadirTiempoYDistanciaToolStripMenuItem";
-            this.añadirTiempoYDistanciaToolStripMenuItem.Size = new System.Drawing.Size(373, 34);
+            this.añadirTiempoYDistanciaToolStripMenuItem.Size = new System.Drawing.Size(305, 26);
             this.añadirTiempoYDistanciaToolStripMenuItem.Text = "Añadir Tiempo y Distancia";
             this.añadirTiempoYDistanciaToolStripMenuItem.Click += new System.EventHandler(this.añadirTiempoYDistanciaToolStripMenuItem_Click);
             // 
             // iniciarSimulaciónToolStripMenuItem
             // 
             this.iniciarSimulaciónToolStripMenuItem.Name = "iniciarSimulaciónToolStripMenuItem";
-            this.iniciarSimulaciónToolStripMenuItem.Size = new System.Drawing.Size(373, 34);
+            this.iniciarSimulaciónToolStripMenuItem.Size = new System.Drawing.Size(305, 26);
             this.iniciarSimulaciónToolStripMenuItem.Text = "Iniciar Simulación";
             this.iniciarSimulaciónToolStripMenuItem.Click += new System.EventHandler(this.iniciarSimulaciónToolStripMenuItem_Click);
+            // 
+            // gestionarCompañíasToolStripMenuItem
+            // 
+            this.gestionarCompañíasToolStripMenuItem.Name = "gestionarCompañíasToolStripMenuItem";
+            this.gestionarCompañíasToolStripMenuItem.Size = new System.Drawing.Size(305, 26);
+            this.gestionarCompañíasToolStripMenuItem.Text = "Gestionar Compañías";
+            this.gestionarCompañíasToolStripMenuItem.Click += new System.EventHandler(this.gestionarCompañíasToolStripMenuItem_Click);
             // 
             // contextMenuStrip1
             // 
@@ -92,21 +101,28 @@
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
             // 
-            // gestionarCompañíasToolStripMenuItem
+            // meteorologíaToolStripMenuItem
             // 
-            this.gestionarCompañíasToolStripMenuItem.Name = "gestionarCompañíasToolStripMenuItem";
-            this.gestionarCompañíasToolStripMenuItem.Size = new System.Drawing.Size(373, 34);
-            this.gestionarCompañíasToolStripMenuItem.Text = "Gestionar Compañías";
-            this.gestionarCompañíasToolStripMenuItem.Click += new System.EventHandler(this.gestionarCompañíasToolStripMenuItem_Click);
+            this.meteorologíaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.consultarMETARToolStripMenuItem});
+            this.meteorologíaToolStripMenuItem.Name = "meteorologíaToolStripMenuItem";
+            this.meteorologíaToolStripMenuItem.Size = new System.Drawing.Size(114, 24);
+            this.meteorologíaToolStripMenuItem.Text = "Meteorología";
+            // 
+            // consultarMETARToolStripMenuItem
+            // 
+            this.consultarMETARToolStripMenuItem.Name = "consultarMETARToolStripMenuItem";
+            this.consultarMETARToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.consultarMETARToolStripMenuItem.Text = "Consultar METAR";
+            this.consultarMETARToolStripMenuItem.Click += new System.EventHandler(this.consultarMETARToolStripMenuItem_Click);
             // 
             // Form_Principal
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1274, 879);
+            this.ClientSize = new System.Drawing.Size(1132, 703);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "Form_Principal";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -126,6 +142,8 @@
         private System.Windows.Forms.ToolStripMenuItem añadirTiempoYDistanciaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem iniciarSimulaciónToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem gestionarCompañíasToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem meteorologíaToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem consultarMETARToolStripMenuItem;
     }
 }
 

@@ -30,9 +30,9 @@
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tablainfo = new System.Windows.Forms.DataGridView();
+            this.label1 = new System.Windows.Forms.Label();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.tablainfo)).BeginInit();
             this.SuspendLayout();
             // 
@@ -58,29 +58,29 @@
             this.tablainfo.Size = new System.Drawing.Size(363, 262);
             this.tablainfo.TabIndex = 0;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(33, 29);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(236, 20);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Información de la aeronave";
+            // 
             // Column1
             // 
-            this.Column1.HeaderText = "Datos_Planes";
+            this.Column1.HeaderText = "Dato";
             this.Column1.MinimumWidth = 8;
             this.Column1.Name = "Column1";
             this.Column1.Width = 150;
             // 
             // Column2
             // 
-            this.Column2.HeaderText = "Valores";
+            this.Column2.HeaderText = "Valor";
             this.Column2.MinimumWidth = 8;
             this.Column2.Name = "Column2";
             this.Column2.Width = 150;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 21);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(207, 20);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Datos_Planes del avión";
             // 
             // InformacionAvion
             // 
@@ -92,6 +92,7 @@
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "InformacionAvion";
             this.Text = "InformacionAviones";
+            this.Load += new System.EventHandler(this.InformacionAvion_Load);
             ((System.ComponentModel.ISupportInitialize)(this.tablainfo)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -101,8 +102,8 @@
         #endregion
 
         private System.Windows.Forms.DataGridView tablainfo;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.Label label1;
     }
 }

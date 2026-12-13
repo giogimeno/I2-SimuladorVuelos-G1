@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.usuarioBox = new System.Windows.Forms.TextBox();
@@ -36,15 +37,16 @@
             this.registroBtn = new System.Windows.Forms.Button();
             this.inciarSesionBtn = new System.Windows.Forms.Button();
             this.autorrellenoBtn = new System.Windows.Forms.Button();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(156, 107);
+            this.label1.Location = new System.Drawing.Point(139, 86);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(85, 22);
+            this.label1.Size = new System.Drawing.Size(72, 18);
             this.label1.TabIndex = 0;
             this.label1.Text = "Usuario:";
             // 
@@ -52,41 +54,44 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(151, 169);
+            this.label2.Location = new System.Drawing.Point(134, 135);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(119, 22);
+            this.label2.Size = new System.Drawing.Size(100, 18);
             this.label2.TabIndex = 1;
             this.label2.Text = "Contraseña:";
             // 
             // usuarioBox
             // 
-            this.usuarioBox.Location = new System.Drawing.Point(255, 104);
+            this.usuarioBox.Location = new System.Drawing.Point(227, 83);
+            this.usuarioBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.usuarioBox.Name = "usuarioBox";
-            this.usuarioBox.Size = new System.Drawing.Size(257, 26);
+            this.usuarioBox.Size = new System.Drawing.Size(229, 22);
             this.usuarioBox.TabIndex = 2;
             // 
             // contraseñaBox
             // 
-            this.contraseñaBox.Location = new System.Drawing.Point(276, 168);
+            this.contraseñaBox.Location = new System.Drawing.Point(245, 134);
+            this.contraseñaBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.contraseñaBox.Name = "contraseñaBox";
-            this.contraseñaBox.Size = new System.Drawing.Size(236, 26);
+            this.contraseñaBox.Size = new System.Drawing.Size(210, 22);
             this.contraseñaBox.TabIndex = 3;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(120, 343);
+            this.label3.Location = new System.Drawing.Point(107, 274);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(232, 22);
+            this.label3.Size = new System.Drawing.Size(188, 18);
             this.label3.TabIndex = 4;
             this.label3.Text = "¿Todavía no tienes cuenta?";
             // 
             // registroBtn
             // 
-            this.registroBtn.Location = new System.Drawing.Point(367, 333);
+            this.registroBtn.Location = new System.Drawing.Point(326, 266);
+            this.registroBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.registroBtn.Name = "registroBtn";
-            this.registroBtn.Size = new System.Drawing.Size(155, 47);
+            this.registroBtn.Size = new System.Drawing.Size(138, 38);
             this.registroBtn.TabIndex = 5;
             this.registroBtn.Text = "Registrarse";
             this.registroBtn.UseVisualStyleBackColor = true;
@@ -94,9 +99,10 @@
             // 
             // inciarSesionBtn
             // 
-            this.inciarSesionBtn.Location = new System.Drawing.Point(253, 234);
+            this.inciarSesionBtn.Location = new System.Drawing.Point(225, 187);
+            this.inciarSesionBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.inciarSesionBtn.Name = "inciarSesionBtn";
-            this.inciarSesionBtn.Size = new System.Drawing.Size(171, 54);
+            this.inciarSesionBtn.Size = new System.Drawing.Size(152, 43);
             this.inciarSesionBtn.TabIndex = 6;
             this.inciarSesionBtn.Text = "Iniciar Sesión";
             this.inciarSesionBtn.UseVisualStyleBackColor = true;
@@ -104,9 +110,10 @@
             // 
             // autorrellenoBtn
             // 
-            this.autorrellenoBtn.Location = new System.Drawing.Point(43, 432);
+            this.autorrellenoBtn.Location = new System.Drawing.Point(38, 346);
+            this.autorrellenoBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.autorrellenoBtn.Name = "autorrellenoBtn";
-            this.autorrellenoBtn.Size = new System.Drawing.Size(162, 41);
+            this.autorrellenoBtn.Size = new System.Drawing.Size(144, 33);
             this.autorrellenoBtn.TabIndex = 7;
             this.autorrellenoBtn.Text = "Autorrellenar";
             this.autorrellenoBtn.UseVisualStyleBackColor = true;
@@ -114,9 +121,9 @@
             // 
             // Identificacion
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(735, 502);
+            this.ClientSize = new System.Drawing.Size(653, 402);
             this.Controls.Add(this.autorrellenoBtn);
             this.Controls.Add(this.inciarSesionBtn);
             this.Controls.Add(this.registroBtn);
@@ -125,8 +132,10 @@
             this.Controls.Add(this.usuarioBox);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "Identificacion";
             this.Text = "Identificacion";
+            this.Load += new System.EventHandler(this.Identificacion_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -142,5 +151,6 @@
         private System.Windows.Forms.Button registroBtn;
         private System.Windows.Forms.Button inciarSesionBtn;
         private System.Windows.Forms.Button autorrellenoBtn;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

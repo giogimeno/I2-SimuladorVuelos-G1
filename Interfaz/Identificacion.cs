@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FlightLib;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using FlightLib;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Interfaz
 {
@@ -19,6 +20,15 @@ namespace Interfaz
         {
             InitializeComponent();
             mi_base.Iniciar();
+            TemaOscuro oscuro = new TemaOscuro();
+            oscuro.AplicarTemaOscuro(this);
+            this.Text = "Identificación de usuarios";
+
+            toolTip1.SetToolTip(usuarioBox,
+                "Introduce el nombre de usuario.");
+
+            toolTip1.SetToolTip(contraseñaBox,
+                "Introduce la contraseña.");
         }
 
         private void inciarSesionBtn_Click(object sender, EventArgs e)
@@ -81,6 +91,11 @@ namespace Interfaz
         public int GetResult()
         {
             return result;
+        }
+
+        private void Identificacion_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

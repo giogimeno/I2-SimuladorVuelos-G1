@@ -41,9 +41,9 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(170, 153);
+            this.label1.Location = new System.Drawing.Point(151, 122);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(77, 22);
+            this.label1.Size = new System.Drawing.Size(64, 18);
             this.label1.TabIndex = 0;
             this.label1.Text = "Usuario:";
             // 
@@ -51,9 +51,9 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(170, 209);
+            this.label2.Location = new System.Drawing.Point(151, 167);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(108, 22);
+            this.label2.Size = new System.Drawing.Size(89, 18);
             this.label2.TabIndex = 1;
             this.label2.Text = "Contraseña:";
             // 
@@ -61,31 +61,34 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(314, 73);
+            this.label3.Location = new System.Drawing.Point(279, 58);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(273, 22);
+            this.label3.Size = new System.Drawing.Size(229, 18);
             this.label3.TabIndex = 2;
             this.label3.Text = "Registro de un nuevo usuario";
             // 
             // usuarioBox
             // 
-            this.usuarioBox.Location = new System.Drawing.Point(264, 152);
+            this.usuarioBox.Location = new System.Drawing.Point(235, 122);
+            this.usuarioBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.usuarioBox.Name = "usuarioBox";
-            this.usuarioBox.Size = new System.Drawing.Size(284, 26);
+            this.usuarioBox.Size = new System.Drawing.Size(253, 22);
             this.usuarioBox.TabIndex = 3;
             // 
             // contraseñaBox
             // 
-            this.contraseñaBox.Location = new System.Drawing.Point(284, 209);
+            this.contraseñaBox.Location = new System.Drawing.Point(252, 167);
+            this.contraseñaBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.contraseñaBox.Name = "contraseñaBox";
-            this.contraseñaBox.Size = new System.Drawing.Size(264, 26);
+            this.contraseñaBox.Size = new System.Drawing.Size(235, 22);
             this.contraseñaBox.TabIndex = 4;
             // 
             // registrarseBtn
             // 
-            this.registrarseBtn.Location = new System.Drawing.Point(601, 165);
+            this.registrarseBtn.Location = new System.Drawing.Point(534, 132);
+            this.registrarseBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.registrarseBtn.Name = "registrarseBtn";
-            this.registrarseBtn.Size = new System.Drawing.Size(182, 54);
+            this.registrarseBtn.Size = new System.Drawing.Size(162, 43);
             this.registrarseBtn.TabIndex = 5;
             this.registrarseBtn.Text = "Registrarse";
             this.registrarseBtn.UseVisualStyleBackColor = true;
@@ -93,9 +96,10 @@
             // 
             // cancelarBtn
             // 
-            this.cancelarBtn.Location = new System.Drawing.Point(375, 304);
+            this.cancelarBtn.Location = new System.Drawing.Point(333, 243);
+            this.cancelarBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cancelarBtn.Name = "cancelarBtn";
-            this.cancelarBtn.Size = new System.Drawing.Size(173, 43);
+            this.cancelarBtn.Size = new System.Drawing.Size(154, 34);
             this.cancelarBtn.TabIndex = 6;
             this.cancelarBtn.Text = "Cancelar";
             this.cancelarBtn.UseVisualStyleBackColor = true;
@@ -103,9 +107,9 @@
             // 
             // RegistroForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(951, 402);
+            this.ClientSize = new System.Drawing.Size(845, 322);
             this.Controls.Add(this.cancelarBtn);
             this.Controls.Add(this.registrarseBtn);
             this.Controls.Add(this.contraseñaBox);
@@ -113,8 +117,10 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "RegistroForm";
             this.Text = "RegistroForm";
+            this.Load += new System.EventHandler(this.RegistroForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

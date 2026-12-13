@@ -28,12 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.tiempoCiclo = new System.Windows.Forms.TextBox();
             this.distanciaSeguridad = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
             this.autoRellenar2 = new System.Windows.Forms.Button();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.SuspendLayout();
             // 
             // label3
@@ -118,5 +120,6 @@
         private System.Windows.Forms.TextBox distanciaSeguridad;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button autoRellenar2;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

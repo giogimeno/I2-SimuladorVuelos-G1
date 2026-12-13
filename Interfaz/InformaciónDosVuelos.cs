@@ -18,6 +18,7 @@ namespace Interfaz
         public InformaciónDosVuelos(FlightPlanList planes)
         {
             InitializeComponent();
+            this.Text = "Información de las aeronaves";
 
             vuelostabla.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             vuelostabla.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
@@ -114,6 +115,16 @@ namespace Interfaz
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void InformaciónDosVuelos_Load(object sender, EventArgs e)
         {
 
         }

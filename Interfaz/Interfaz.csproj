@@ -76,6 +76,18 @@
     </Compile>
     <Compile Include="Dot.cs" />
     <Compile Include="DotList.cs" />
+    <Compile Include="ejemplos\Información Meteorológica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ejemplos\Información Meteorológica.Designer.cs">
+      <DependentUpon>Información Meteorológica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="METEO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="METEO.Designer.cs">
+      <DependentUpon>METEO.cs</DependentUpon>
+    </Compile>
     <Compile Include="PanelSky.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -140,6 +152,9 @@
     <EmbeddedResource Include="Datos T-D.resx">
       <DependentUpon>Datos T-D.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ejemplos\Información Meteorológica.resx">
+      <DependentUpon>Información Meteorológica.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="F_Principal.resx">
       <DependentUpon>F_Principal.cs</DependentUpon>
     </EmbeddedResource>
@@ -151,6 +166,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="InformaciónDosVuelos.resx">
       <DependentUpon>InformaciónDosVuelos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="METEO.resx">
+      <DependentUpon>METEO.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MostrarDistancia.resx">
       <DependentUpon>MostrarDistancia.cs</DependentUpon>

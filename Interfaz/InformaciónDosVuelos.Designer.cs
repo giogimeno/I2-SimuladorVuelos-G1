@@ -117,9 +117,10 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(39, 22);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(235, 18);
+            this.label1.Size = new System.Drawing.Size(230, 18);
             this.label1.TabIndex = 1;
-            this.label1.Text = "Información de los dos vuelos";
+            this.label1.Text = "Información de las aeronaves";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // labelinfo1
             // 
@@ -127,9 +128,9 @@
             this.labelinfo1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.labelinfo1.Location = new System.Drawing.Point(514, 22);
             this.labelinfo1.Name = "labelinfo1";
-            this.labelinfo1.Size = new System.Drawing.Size(418, 18);
+            this.labelinfo1.Size = new System.Drawing.Size(417, 18);
             this.labelinfo1.TabIndex = 2;
-            this.labelinfo1.Text = "Clique sobre un vuelo para counsultar la distancia a los demás";
+            this.labelinfo1.Text = "Clique sobre un vuelo para counsultar la distancia a las demás";
             this.labelinfo1.Click += new System.EventHandler(this.label2_Click);
             // 
             // InformaciónDosVuelos
@@ -143,6 +144,7 @@
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "InformaciónDosVuelos";
             this.Text = "InformaciónDosVuelos";
+            this.Load += new System.EventHandler(this.InformaciónDosVuelos_Load);
             ((System.ComponentModel.ISupportInitialize)(this.vuelostabla)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -6,12 +6,13 @@ using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Reflection;
 using System.Security.AccessControl;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
-using System.Reflection;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Interfaz
 {
@@ -52,6 +53,7 @@ namespace Interfaz
         {
 
             InitializeComponent();
+            this.Text = "Panel de simulación";
             this.DoubleBuffered = true;
             typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(panelSimulador, true, null);
             panelSimulador.MouseClick += new MouseEventHandler(panelSimulador_MouseClick);
@@ -75,6 +77,45 @@ namespace Interfaz
             labelAlarma.Location = new Point(250, 10);
             labelAlarma.Visible = false;
             panelSimulador.Controls.Add(labelAlarma);
+
+
+
+            guardarPlanesToolStripMenuItem.ToolTipText =
+                "Guarda los planes de vuelo actuales en un archivo.";
+
+            cargarPlanesToolStripMenuItem.ToolTipText =
+                "Carga planes de vuelo desde un archivo.";
+
+            mostrarInformacionVuelosToolStripMenuItem.ToolTipText =
+                "Muestra u oculta la información de los vuelos. También puedes clicar sobre un vuelo en el panel para mostrar sus datos.";
+
+            prediccionColisionesToolStripMenuItem.ToolTipText =
+                "Analiza los planes de vuelo para detectar posibles colisiones o conflictos.";
+
+            cambiarVelocidadToolStripMenuItem.ToolTipText =
+                "Ajusta las velocidades de los vuelos para intentar resolver los conflictos detectados.";
+
+
+            toolTip1.SetToolTip(
+                retrocederButton,
+                "Retrocede un paso en la simulación.");
+
+            toolTip1.SetToolTip(
+                mover,
+                "Avanza un paso en la simulación.");
+
+            toolTip1.SetToolTip(
+                boton_reset,
+                "Reinicia la simulación.");
+
+            toolTip1.SetToolTip(
+                auto,
+                "Inicia el avance automático de la simulación.");
+
+            toolTip1.SetToolTip(
+                panelSimulador,
+                "Haz clic sobre un avión para ver su información.");
+
         }
 
         public void DarPlanes(FlightPlanList listaPlanes)
