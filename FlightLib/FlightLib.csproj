@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ZonaEspecial.cs" />
     <Compile Include="Compañia.cs" />
     <Compile Include="ConsultaMETAR_red.cs" />
     <Compile Include="FlightPlanList.cs" />
