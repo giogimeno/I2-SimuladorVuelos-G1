@@ -463,13 +463,22 @@ namespace Interfaz
 
         private void mover_Click(object sender, EventArgs e)
         {
-            pasos++;
-            listaPlanes.Mover(tiempo);
-            listaPuntos.ActualizarPosiciones(listaPlanes);
-            panelSimulador.Refresh();
-            panelSimulador.Invalidate();
-            ComprobarAlarma();
-            ActualizarVuelosActivos();
+            if (listaPlanes.TodosParados())
+            {
+                MessageBox.Show("Todos los vuelos han llegado a su destino. No se puede avanzar más.");
+
+            }
+            else
+            {
+                pasos++;
+                listaPlanes.Mover(tiempo);
+                listaPuntos.ActualizarPosiciones(listaPlanes);
+                panelSimulador.Refresh();
+                panelSimulador.Invalidate();
+                ComprobarAlarma();
+                ActualizarVuelosActivos();
+            }
+
         }
 
         private void timer1_Tick(object sender, EventArgs e)

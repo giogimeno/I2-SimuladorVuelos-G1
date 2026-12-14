@@ -11,6 +11,8 @@ namespace FlightLib
         Position finalPosition; 
         double velocidad;
 
+        bool guardada = false;
+
         // ==================================== CONSTRUCTORES ==================================== //
         public FlightPlan(string id, double cpx, double cpy, double fpx, double fpy, double velocidad)
         {
@@ -241,6 +243,14 @@ namespace FlightLib
 
             return new ResultadoPrediccionColisiones(tMin, distanciaRealMinima, hayColision);
 
+        }
+        public void SetPosicionFinalGuardada(bool guardada)
+        {
+            this.guardada = guardada;
+        }
+        public bool GetPosicionFinalGuardada()
+        {
+            return guardada;
         }
     }
 }

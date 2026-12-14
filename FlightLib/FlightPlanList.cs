@@ -65,10 +65,24 @@ namespace FlightLib
             return -1;
         }
 
+        public bool TodosParados()
+        {
+            foreach (FlightPlan plan in lista)
+            {
+                if (plan.GetActualPosition().Distancia(plan.GetFinalPosition()) != 0)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         /// <summary>
         /// Avanza todos los planes de vuelo a su posicion siguiente con el tiempo dado como parametro.
         /// </summary>
         /// <param name="tiempo">Tiempo a avanzar</param>
+
         public void Mover(double tiempo)
         {
             Queue<Position> posicionesActuales = new Queue<Position>();
